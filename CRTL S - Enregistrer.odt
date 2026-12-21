@@ -1,6 +1,5 @@
 /* ==========================================================
-   1. VARIABLES : les couleurs et réglages au même endroit.
-   Changez une valeur ici, et toute la page est mise à jour !
+   1. VARIABLES : Pour changer les couleurs et réglages.
    ========================================================== */
 :root {
   --marine: #14213d;      /* fond foncé et texte */
@@ -12,7 +11,7 @@
 }
 
 /* ==========================================================
-   2. RÉGLAGES DE BASE
+   2. RÉGLAGES DE BASE : Sert à enlève les marges par défaut et fait en sorte que les bordures/marges intérieures ne prennent pass trop de place
    ========================================================== */
 * {
   box-sizing: border-box;  /* simplifie le calcul des tailles */
@@ -36,7 +35,7 @@ a {
 }
 
 /* ==========================================================
-   3. EN-TÊTE : menu + grande zone d'accueil
+   3. EN-TÊTE : Gère tout le bandeau sombre du haut, le fond bleu, aligne le logo à gauche et les liens à droite en ligne, le gros titre s'adapte à la largeur de l'écran et le texte d'accroche est limité en largeur
    ========================================================== */
 .entete {
   background: var(--marine);
@@ -97,7 +96,7 @@ a {
 }
 
 /* ==========================================================
-   4. BOUTON
+   4. BOUTON : Transforme un lien en pastille jaune avec du texte foncé et le fait remonter légèrement au passage de la souris
    ========================================================== */
 .bouton {
   display: inline-block;
