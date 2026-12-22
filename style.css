@@ -192,7 +192,7 @@ body.mode-dark .sous-titre {
 }
 
 /* ========================================== */
-/* MISE EN PAGE & FENÊTRES                    */
+/* MISE EN PAGE & FENÊTRES : centre le contenu et limite sa largeur, organise la page en 2 colonnes, espace les colonnes et empêche les cartes de s'étirer verticalement pour égaliser leur hauteur.                    */
 /* ========================================== */
 
 .page {
@@ -209,7 +209,9 @@ main, aside {
   display: grid; 
   gap: 1.5rem; 
 }
-
+/* ========================================== */
+/* Coins arrondis, ombre décalée sèche et rogne le dégradé du titre et les coins. Supprime les arrondis et passe l'ombre en rouge/alerte                */
+/* ========================================== */
 .fenetre {
   background: var(--blanc);
   border: 3px solid var(--rose);
@@ -222,7 +224,9 @@ body.mode-dark .fenetre {
   border-radius: 0px;
   box-shadow: 4px 4px 0 var(--rose);
 }
-
+/* ========================================== */
+/* Place le titre à gauche et les faux boutons de fenêtre à droite, crée le bandeau dégradé typique d'une fenêtre système. Passe le texte en noir, ajoute automatiquement – □ × à la fin de chaque titre de fenêtre                */
+/* ========================================== */
 .fenetre h2 {
   display: flex;
   justify-content: space-between;
@@ -245,7 +249,9 @@ body.mode-dark .fenetre h2 {
   letter-spacing: 0.3rem;
   font-size: 0.9rem;
 }
-
+/* ========================================== */
+/* Ajoute des marges intérieures et sélecteur qui n'ajoute de marge supérieure qu'aux listes qui suivent un paragraphe                   */
+/* ========================================== */
 .corps { 
   padding: 1.2rem 1.4rem; 
 }
@@ -277,7 +283,7 @@ body.mode-dark .corps li::before {
 }
 
 /* ========================================== */
-/* CHIFFRES CLÉS & HORLOGE                    */
+/* CHIFFRES CLÉS & HORLOGE : transforme chaque statistique et chaque bloc horloge en petite boîte centrée et supprime l'arrondi pour coller à l'esthétique terminal/système du mode sombre.                   */
 /* ========================================== */
 
 .stats p, .horloge {
@@ -291,7 +297,9 @@ body.mode-dark .corps li::before {
 body.mode-dark .stats p, body.mode-dark .horloge {
   border-radius: 0px;
 }
-
+/* ========================================== */
+/* Force le chiffre à occuper sa propre ligne au-dessus du texte explicatif. met le chiffre en valeur avec la police d'affichage et la couleur est accentuée.                   */
+/* ========================================== */
 .stats strong {
   display: block;
   font-family: var(--font-titre);
@@ -300,7 +308,9 @@ body.mode-dark .stats p, body.mode-dark .horloge {
   line-height: 1.2;
   color: var(--rose);
 }
-
+/* ========================================== */
+/* Ajoute un espace uniquement entre deux blocs, colore l'intitulé et capitalise la première lettre de chaque mots */
+/* ========================================== */
 .horloge + .horloge { 
   margin-top: 0.8rem; 
 }
