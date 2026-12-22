@@ -2,7 +2,7 @@
 /* VARIABLES & THÈMES                         */
 /* ========================================== */
 
-/* Mode Girly (Par défaut) */
+/* Mode Girly : Variables de couleurs, combine une base rose bonbon avec un radial-gradient qui crée un motif à pois blancs espacés. Polices : Fredoka pour le corps de texte, Pacifico pour les titres */
 body.mode-girly {
   --rose: #ff4fa3;
   --bonbon: #ffc2e2;
@@ -16,7 +16,7 @@ body.mode-girly {
   --font-titre: "Pacifico", "Brush Script MT", cursive;
 }
 
-/* Mode Dark Web (Antagoniste) */
+/* Mode Dark Web avec les mêmes noms de variables mais des valeurs inversées. Polices : Fira Code et VT323 pour l'ambiance terminal/hacker. */
 body.mode-dark {
   --rose: #ff0055;         /* Rouge Glitch / Alerte */
   --bonbon: #0d0208;       /* Fond Sombre Matrix */
@@ -31,7 +31,7 @@ body.mode-dark {
 }
 
 /* ========================================== */
-/* STYLES GENERAUX                            */
+/* STYLES GENERAUX : il supprime les marges et espacements par défaut imposés par les navigateurs, et box-sizing: border-box fait en sorte que les bordures et les paddings soient inclus dans la largeur totale d'un élément  */
 /* ========================================== */
 
 * {
@@ -39,7 +39,9 @@ body.mode-dark {
   margin: 0;
   padding: 0;
 }
-
+/* ========================================== */
+/* C'est ici que tes variables CSS sont branchées. Dès que le JS change la classe du body, ces 3 propriétés s'adaptent automatiquement. Aère l'espace entre les lignes pour que le texte soit agréable à lire. Crée un léger fondu de 0,3 seconde lors du changement de mode   */
+/* ========================================== */
 body {
   font-family: var(--font-principal);
   line-height: 1.6;
@@ -47,7 +49,9 @@ body {
   background: var(--fond-body);
   transition: all 0.3s ease;
 }
-
+/* ========================================== */
+/* Colore tous les liens <a> avec la variable --violet (pastel en mode Girly, vert néon en mode Dark) et met leur texte en demi-gras  */
+/* ========================================== */
 a { 
   color: var(--violet); 
   font-weight: 500; 
