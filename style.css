@@ -330,7 +330,7 @@ body.mode-dark .stats p, body.mode-dark .horloge {
 }
 
 /* ========================================== */
-/* PIED DE PAGE & RESPONSIVE                  */
+/* PIED DE PAGE & RESPONSIVE : centre le texte, applique un fond rose avec texte blanc, ajoute une bordure supérieure. Passe le texte en noir et en gras pour garder un contraste.  */
 /* ========================================== */
 
 .pied {
@@ -346,16 +346,22 @@ body.mode-dark .pied {
   color: #000;
   font-weight: bold;
 }
-
+/* ========================================== */
+/* Affiche un contour épais et légèrement décalé autour des liens uniquement lors d'une navigation clavier                 */
+/* ========================================== */
 a:focus-visible { 
   outline: 3px solid var(--violet); 
   outline-offset: 3px; 
 }
-
+/* ========================================== */
+/* La grille passe de 2 colonnes à 1 seule colonne. La colonne latérale vient sous les articles                  */
+/* ========================================== */
 @media (max-width: 800px) {
   .page { grid-template-columns: 1fr; }
 }
-
+/* ========================================== */
+/* Si l'utilisateur a activé la réduction d'animations dans son système cela coupe l'animation et annule le décalage initial. Remplace le masquage strict par un défilement horizontal manuel                  */
+/* ========================================== */
 @media (prefers-reduced-motion: reduce) {
   .ticker span { animation: none; padding-left: 0; }
   .ticker { overflow-x: auto; }
