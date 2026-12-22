@@ -113,14 +113,16 @@ body.mode-dark .bouton-switch {
 }
 
 /* ========================================== */
-/* EN-TÊTE                                    */
+/* EN-TÊTE : Centre le contenu et arrange l'espace interne */
 /* ========================================== */
 
 .haut {
   text-align: center;
   padding: 2.5rem 1rem 1.5rem;
 }
-
+/* ========================================== */
+/* Cible la ligne décorative au-dessus du titre, espace les caractères, les met en valeur, et ajoute une légère lueur */
+/* ========================================== */
 .etoiles {
   color: var(--violet);
   letter-spacing: 0.5rem;
@@ -136,12 +138,16 @@ h1 {
   color: var(--rose);
   text-shadow: 3px 3px 0 var(--violet);
 }
-
+/* ========================================== */
+/* Surcharge le titre en blanc avec une double ombre décalée pour un rendu pop/2000s  */
+/* ========================================== */
 body.mode-girly h1 {
   color: #ffffff;
   text-shadow: 3px 3px 0 var(--rose), 6px 6px 0 var(--violet);
 }
-
+/* ========================================== */
+/* Transforme le bloc en pastille qui comprend la largeur du texte, lui donnent l'aspect d'un badge en pointillés en mode Girly. Pour le Mode Dark cela coupent les angles pour un cadre plus strict  */
+/* ========================================== */
 .sous-titre {
   display: inline-block;
   margin-top: 1.2rem;
@@ -158,7 +164,7 @@ body.mode-dark .sous-titre {
 }
 
 /* ========================================== */
-/* BANDEAU DÉFILANT                           */
+/* BANDEAU DÉFILANT : Cache tout ce qui dépasse horizontalement du cadre, force le texte à rester sur une seule ligne sans retour à la ligne, donne la couleur de fond (rose vif en Girly, rouge glitch/alerte en Dark) et un texte blanc contrasté, ajoute une bordure en haut et en bas, aère verticalement le bandeau et renforce le texte. */
 /* ========================================== */
 
 .ticker {
@@ -170,13 +176,17 @@ body.mode-dark .sous-titre {
   padding: 0.4rem 0;
   font-weight: bold;
 }
-
+/* ========================================== */
+/* Permet d'appliquer des transformations CSS, pousse le texte tout à droite, hors de l'écran, au démarrage, lance l'animation defile, à vitesse constante, en boucle infinie */
+/* ========================================== */
 .ticker span {
   display: inline-block;
   padding-left: 100%;
   animation: defile 40s linear infinite;
 }
-
+/* ========================================== */
+/* Fait glisser le <span> de sa position initiale jusqu'à sa propre largeur vers la gauche, créant l'effet de défilement continu. */
+/* ========================================== */
 @keyframes defile {
   to { transform: translateX(-100%); }
 }
