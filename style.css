@@ -61,7 +61,7 @@ a {
 body.mode-girly #vue-dark { display: none; }
 body.mode-dark #vue-girly { display: none; }
 
-/* Effet Scanline CRT pour le Dark Web */
+/* Effet Scanline CRT pour le Dark Web : n'applique ce calque que lorsque le mode sombre est actif, verrouille le calque sur toute la fenêtre visible, même quand tu fais défiler le blog. alterne des bandes transparentes et des bandes légèrement assombries.  */
 body.mode-dark .crt-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
@@ -72,13 +72,15 @@ body.mode-dark .crt-overlay {
 }
 
 /* ========================================== */
-/* BOUTON DE BASCULEMENT DE MODE              */
+/* BOUTON DE BASCULEMENT DE MODE : Décolle le bloc du bouton vers le bas */
 /* ========================================== */
 
 .portail-container {
   margin-top: 1.5rem;
 }
-
+/* ========================================== */
+/* Couleurs et typographie, police en gras. Interaction et relief : affiche la main au survol ; ajoute une ombre douce et anime le zoom et les changements de couleur. */
+/* ========================================== */
 .bouton-switch {
   background: var(--violet);
   color: #000;
@@ -92,11 +94,15 @@ body.mode-dark .crt-overlay {
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   transition: transform 0.2s, background-color 0.3s;
 }
-
+/* ========================================== */
+/* Agrandit légèrement le bouton au survol de la souris */
+/* ========================================== */
 .bouton-switch:hover {
   transform: scale(1.05);
 }
-
+/* ========================================== */
+/* Inversion des rôles : le fond passe à rouge glitch/alerte, le texte devient blanc, et la bordure vert néon. */
+/* ========================================== */
 body.mode-dark .bouton-switch {
   background: var(--rose);
   color: #fff;
