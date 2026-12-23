@@ -417,10 +417,9 @@ a:focus-visible {
   .ticker { overflow-x: auto; }
 }
 
-/* ajouts pour le dossier automne 2026
-   Les règles ci-dessous servent aux nouveaux éléments de la page (notes, encadré du vote,
-   boutons-liens, chronologie, sources, sommaire). Elles utilisent les mêmes variables que le reste,
-   donc elles changent toutes seules de style entre le mode girly et le mode dark. */
+/* éléments du dossier automne 2026 : notes, encadré du vote, boutons-liens, chronologie,
+   sources et sommaire. Ils utilisent les mêmes variables que le reste du fichier,
+   donc leur style change tout seul entre le mode girly et le mode dark. */
 
 /* notes : petits textes de précision (sur les chiffres, les sources, la date du récap).
    Un peu plus petits, en italique et légèrement transparents (opacity) pour être plus discrets. */
@@ -530,7 +529,7 @@ body.mode-dark .corps strong {
   html { scroll-behavior: auto; }
 }
 
-/* espace entre une liste et le paragraphe qui la suit (la règle du haut ne gérait que l'inverse). */
+/* espace entre une liste et le paragraphe qui la suit. La règle ".corps p + ul" plus haut gère le cas inverse. */
 .corps ul + p {
   margin-top: 0.8rem;
 }
