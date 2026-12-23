@@ -1,28 +1,40 @@
 <!DOCTYPE html>
-<!-- page du blog (version girly + version dark) -->
+<!-- page unique du blog. Elle contient les deux versions du site (girly et dark) en même temps,
+     le CSS en affiche une seule selon la classe du body, et le bouton fait passer de l'une à l'autre. -->
+<!-- lang="fr" indique que la page est en français (utile pour les lecteurs d'écran et le référencement) -->
 <html lang="fr">
+<!-- head : tout ce qui ne s'affiche pas directement (encodage, titre de l'onglet, polices, CSS) -->
 <head>
+  <!-- UTF-8 pour que les accents, les emojis et les symboles s'affichent correctement -->
   <meta charset="UTF-8">
+  <!-- viewport : adapte la largeur de la page à l'écran du téléphone au lieu d'afficher une version de bureau rétrécie -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- texte affiché dans l'onglet du navigateur -->
   <title>Blog Girly vs Dark Web</title>
 
-  <!-- les 4 polices google (2 pour le rose, 2 pour le dark) -->
+  <!-- polices Google Fonts : les deux "preconnect" ouvrent la connexion aux serveurs de Google à l'avance
+       pour charger plus vite. Le lien charge 4 polices : Fredoka et Pacifico pour le mode girly,
+       Fira Code et VT323 pour le mode dark. display=swap affiche d'abord une police de secours
+       pour que le texte soit lisible tout de suite. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&family=Fira+Code:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 
-  <!-- le css -->
+  <!-- feuille de style externe : toute la mise en forme est dans style.css -->
   <link rel="stylesheet" href="style.css">
 </head>
+<!-- body : la classe mode-girly fait que le site s'ouvre en version rose. Le JavaScript la remplace par mode-dark au clic sur le bouton -->
 <body class="mode-girly">
 
-  <!-- version girly + bouton pour passer en dark -->
+  <!-- VERSION GIRLY : tout le blog rose est dans ce div. Il est caché quand le body a la classe mode-dark. -->
   <div id="vue-girly">
+    <!-- en-tête : déco étoilée, grand titre, sous-titre en badge et bouton pour passer en mode dark -->
     <header class="haut">
       <div class="etoiles">✧.｡.✦.｡.✧</div>
       <h1>Le Blog de Barbie Révolution</h1>
       <div class="sous-titre">Paillettes, justice sociale &amp; pavés ♡ (spécial automne 2026)</div>
 
+      <!-- bouton de bascule : onclick appelle la fonction basculerMode() définie dans le script en bas de page -->
       <div class="portail-container">
         <button class="bouton-switch" onclick="basculerMode()">
           👁️ Entrer dans le Dark Web (Le Côté Obscur) 👁️
@@ -30,16 +42,20 @@
       </div>
     </header>
 
-    <!-- bandeau qui défile (flash info) -->
+    <!-- bandeau défilant façon flash info : le texte est dans un span, c'est lui que le CSS fait glisser en boucle -->
     <div class="ticker">
       <span>★ FLASH INFO ★ Depuis le 17 octobre 2026, des centaines de milliers de personnes dans la rue contre la vie chère ★ Budget 2027 adopté le 18 décembre... à coups de 49.3 ★ 83 enquêtes IGPN/IGGN ouvertes au 30 octobre ★ Présidentielle 2027 : inscris-toi sur les listes avant le 12 mars ! ★ Tout le monde déteste l'austérité ★</span>
     </div>
 
-    <!-- 2 colonnes : articles à gauche, sommaire/chiffres/agenda à droite -->
+    <!-- grille principale en 2 colonnes : main contient les articles (à gauche),
+         aside la barre latérale avec le sommaire, les chiffres et l'agenda (à droite).
+         Sur téléphone, les deux colonnes passent l'une sous l'autre. -->
     <div class="page">
       <main>
 
-        <!-- edito -->
+        <!-- article 1, édito : présente le récap et donne les premiers chiffres du 17 octobre.
+             Chaque article a la classe "fenetre" (look de fenêtre d'ordinateur) et un id
+             qui sert de cible aux liens du sommaire. -->
         <article class="fenetre" id="g-edito">
           <h2>Depuis le 17 octobre : on lâche RIEN 💅</h2>
           <div class="corps">
@@ -53,7 +69,7 @@
           </div>
         </article>
 
-        <!-- contexte -->
+        <!-- article 2, contexte : les causes du mouvement (vie chère, lycéens, appel sur TikTok, budget) et l'enjeu politique -->
         <article class="fenetre" id="g-contexte">
           <h2>Le contexte : pourquoi on est dans la rue ♡</h2>
           <div class="corps">
@@ -70,7 +86,7 @@
           </div>
         </article>
 
-        <!-- chrono -->
+        <!-- article 3, chronologie : liste des grandes dates. La classe "chrono" met la date (premier strong) en couleur -->
         <article class="fenetre" id="g-chrono">
           <h2>La chrono du mouvement</h2>
           <div class="corps">
@@ -94,7 +110,8 @@
           </div>
         </article>
 
-        <!-- partie victimes / violences policières -->
+        <!-- article 4, victimes et violences policières : décès, blessés, enquêtes IGPN/IGGN.
+             Les faits non établis par la justice sont signalés comme enquêtes en cours. -->
         <article class="fenetre" id="g-victimes">
           <h2>Victimes &amp; violences policières</h2>
           <div class="corps">
@@ -115,7 +132,7 @@
           </div>
         </article>
 
-        <!-- on nous écoute ? -->
+        <!-- article 5, est-ce qu'on nous écoute : les réponses du gouvernement (conférence sociale, Smic, 49.3) -->
         <article class="fenetre" id="g-ecoute">
           <h2>Est-ce qu'on nous écoute ? Spoiler : NON 🙄</h2>
           <div class="corps">
@@ -131,7 +148,7 @@
           </div>
         </article>
 
-        <!-- les lois -->
+        <!-- article 6, les lois votées : budget 2027 adopté par 49.3, explication du 49.3, Smic, loi ordre public de juillet -->
         <article class="fenetre" id="g-lois">
           <h2>Les lois passées pendant qu'on manifestait ⚖️</h2>
           <div class="corps">
@@ -144,7 +161,7 @@
           </div>
         </article>
 
-        <!-- ce que fait l'état -->
+        <!-- article 7, que fait l'État : maintien de l'ordre, interpellations, interdictions, négociations -->
         <article class="fenetre" id="g-etat">
           <h2>Et l'État, il fait quoi ? 🚔</h2>
           <div class="corps">
@@ -158,7 +175,9 @@
           </div>
         </article>
 
-        <!-- partie vote (important) -->
+        <!-- article 8, rappel pour aller voter : dates de la présidentielle dans un encadré (classe "encadre"),
+             les 3 façons de s'inscrire, les cas particuliers, et deux liens en forme de bouton (classe "bouton-lien").
+             target="_blank" ouvre le lien dans un nouvel onglet, rel="noopener" est une sécurité qui va avec. -->
         <article class="fenetre" id="g-vote">
           <h2>RAPPEL IMPORTANT : VA VOTER 🗳️💖</h2>
           <div class="corps">
@@ -186,7 +205,7 @@
           </div>
         </article>
 
-        <!-- bonus droits en manif -->
+        <!-- article 9, bonus : les droits de base quand on va en manifestation -->
         <article class="fenetre" id="g-droits">
           <h2>Bonus : tes droits en manif 🛡️</h2>
           <div class="corps">
@@ -199,7 +218,7 @@
           </div>
         </article>
 
-        <!-- bonus chiffres police vs syndicats -->
+        <!-- article 10, bonus : pourquoi la police et les syndicats ne donnent jamais le même nombre de manifestants -->
         <article class="fenetre" id="g-chiffres">
           <h2>Bonus : police vs syndicats, qui a raison ?</h2>
           <div class="corps">
@@ -209,7 +228,8 @@
           </div>
         </article>
 
-        <!-- sources -->
+        <!-- article 11, sources : liens vers les articles utilisés. La classe "sources" réduit le texte
+             et permet aux longs liens de passer à la ligne. -->
         <article class="fenetre" id="g-sources">
           <h2>Mes sources</h2>
           <div class="corps sources">
@@ -237,7 +257,8 @@
       </main>
 
       <aside>
-        <!-- sommaire, liens vers les articles -->
+        <!-- barre latérale, bloc 1 : sommaire. Chaque lien pointe vers l'id d'un article (href="#g-..."),
+             un clic fait défiler la page jusqu'à lui. -->
         <section class="fenetre sommaire">
           <h2>Sommaire</h2>
           <div class="corps">
@@ -255,6 +276,7 @@
           </div>
         </section>
 
+        <!-- barre latérale, bloc 2 : chiffres clés. La classe "stats" transforme chaque paragraphe en petite boîte, avec le chiffre (strong) en gros au-dessus -->
         <section class="fenetre stats">
           <h2>Odomètre de la colère</h2>
           <div class="corps">
@@ -277,6 +299,8 @@
           </div>
         </section>
 
+        <!-- barre latérale, bloc 3 : agenda. Les div "compte-rebours" sont remplis par le JavaScript avec le nombre de jours restants
+             (la date visée est dans l'attribut data-cible, au format année-mois-jour) -->
         <section class="fenetre">
           <h2>Agenda Luttes</h2>
           <div class="corps">
@@ -300,16 +324,19 @@
       </aside>
     </div>
 
+    <!-- pied de page de la version girly -->
     <footer class="pied">
       <p>© 2026 - Blog Fait avec du Rose, du Rouge et beaucoup de Solidarité ✊ Pink Power &amp; Class Struggle ! Et n'oublie pas, inscris-toi avant le 12 mars 💖</p>
     </footer>
   </div>
 
 
-  <!-- version dark : même structure que la girly mais façon fichiers qui ont fuité (overlay crt en css) -->
+  <!-- VERSION DARK WEB : même structure que la version girly (en-tête, bandeau, 2 colonnes, pied de page),
+       mais présentée comme des fichiers système qui auraient fuité. Elle est cachée en mode girly. -->
   <div id="vue-dark">
+    <!-- calque vide posé par-dessus la page : le CSS lui donne les lignes horizontales façon vieil écran (effet CRT) -->
     <div class="crt-overlay"></div>
-    <!-- en-tête terminal + bouton retour au rose -->
+    <!-- en-tête façon terminal : ligne système, titre, sous-titre encadré et bouton pour revenir au mode girly -->
     <header class="haut">
       <div class="etoiles">[ TERMINAL SYSTEM v4.09 - ACCESS: LEVEL 0 ]</div>
       <h1>CYBER_ANTAGONISTA</h1>
@@ -322,14 +349,17 @@
       </div>
     </header>
 
+    <!-- bandeau défilant de la version dark, même fonctionnement que celui de la version girly -->
     <div class="ticker">
       <span>[ALERT] MOUVEMENT SOCIAL EN COURS DEPUIS LE 17/10/2026 -- 70 000 AGENTS DÉPLOYÉS -- BUDGET_2027 FORCÉ VIA 49.3 -- 83 ENQUÊTES IGPN/IGGN -- MENACE MAXIMALE DÉTECTÉE : CITOYENS INSCRITS SUR LES LISTES ÉLECTORALES AVANT LE 12/03/2027...</span>
     </div>
 
-    <!-- faux fichiers système avec les vraies infos dedans -->
+    <!-- grille en 2 colonnes, comme en girly. Chaque article reprend la même info que son équivalent girly,
+         avec un titre en nom de fichier (.txt, .log, .exe...) et des lignes qui commencent par ">". -->
     <div class="page">
       <main>
 
+        <!-- fichier 1 : message d'introduction du "lanceur d'alerte" (équivalent de l'édito) -->
         <article class="fenetre" id="d-edito">
           <h2>LISEZ_MOI_AVANT_SUPPRESSION.txt</h2>
           <div class="corps">
@@ -343,6 +373,7 @@
           </div>
         </article>
 
+        <!-- fichier 2 : contexte et causes du mouvement -->
         <article class="fenetre" id="d-contexte">
           <h2>CONTEXTE_SITUATION.log</h2>
           <div class="corps">
@@ -357,6 +388,7 @@
           </div>
         </article>
 
+        <!-- fichier 3 : chronologie présentée comme un fichier CSV (champs séparés par des points-virgules) -->
         <article class="fenetre" id="d-chrono">
           <h2>CHRONOLOGIE_INCIDENTS.csv</h2>
           <div class="corps">
@@ -379,6 +411,7 @@
           </div>
         </article>
 
+        <!-- fichier 4 : victimes et violences policières, enquêtes en cours -->
         <article class="fenetre" id="d-victimes">
           <h2>DOSSIER_VICTIMES [CLASSIFIÉ -> FUITÉ]</h2>
           <div class="corps">
@@ -394,6 +427,7 @@
           </div>
         </article>
 
+        <!-- fichier 5 : les revendications traitées comme une file d'attente, avec leur "statut" -->
         <article class="fenetre" id="d-ecoute">
           <h2>REQUETES_CITOYENNES.queue</h2>
           <div class="corps">
@@ -407,6 +441,7 @@
           </div>
         </article>
 
+        <!-- fichier 6 : lois adoptées (budget 2027, 49.3, Smic, loi ordre public) -->
         <article class="fenetre" id="d-lois">
           <h2>LOIS_ADOPTEES_SANS_VOTE.exe</h2>
           <div class="corps">
@@ -419,6 +454,7 @@
           </div>
         </article>
 
+        <!-- fichier 7 : la réponse de l'État décrite étape par étape comme une procédure -->
         <article class="fenetre" id="d-etat">
           <h2>PROTOCOLE_ETAT.sys</h2>
           <div class="corps">
@@ -433,6 +469,7 @@
           </div>
         </article>
 
+        <!-- fichier 8 : rappel pour voter et procédure d'inscription, avec les mêmes liens-boutons qu'en girly -->
         <article class="fenetre" id="d-vote">
           <h2>MENACE_MAXIMALE : VOTE.exe</h2>
           <div class="corps">
@@ -457,6 +494,7 @@
           </div>
         </article>
 
+        <!-- fichier 9 : kit de survie, les droits en manifestation -->
         <article class="fenetre" id="d-droits">
           <h2>KIT_SURVIE_MANIF.txt</h2>
           <div class="corps">
@@ -469,6 +507,7 @@
           </div>
         </article>
 
+        <!-- fichier 10 : explication de l'écart entre les chiffres de la police et des syndicats -->
         <article class="fenetre" id="d-chiffres">
           <h2>ERREUR_DE_COMPTAGE.log</h2>
           <div class="corps">
@@ -478,6 +517,7 @@
           </div>
         </article>
 
+        <!-- fichier 11 : liste des sources, mêmes liens qu'en girly -->
         <article class="fenetre" id="d-sources">
           <h2>SOURCES_FUITEES.txt</h2>
           <div class="corps sources">
@@ -505,6 +545,7 @@
       </main>
 
       <aside>
+        <!-- barre latérale, bloc 1 : index des fichiers, liens vers les articles de la version dark (href="#d-...") -->
         <section class="fenetre sommaire">
           <h2>INDEX_FICHIERS</h2>
           <div class="corps">
@@ -522,6 +563,7 @@
           </div>
         </section>
 
+        <!-- barre latérale, bloc 2 : chiffres clés côté pouvoir (même mise en forme "stats" qu'en girly) -->
         <section class="fenetre stats">
           <h2>METRIQUES_DU_POUVOIR</h2>
           <div class="corps">
@@ -544,6 +586,7 @@
           </div>
         </section>
 
+        <!-- barre latérale, bloc 3 : comptes à rebours (remplis par le JavaScript) et niveau de "menace" -->
         <section class="fenetre">
           <h2>STATUT_MATRICE</h2>
           <div class="corps">
@@ -566,15 +609,18 @@
         </section>
       </aside>
     </div>
-    <!-- footer "admin" -->
+    <!-- pied de page de la version dark, signé par un faux administrateur système -->
     <footer class="pied">
       <p>[ SYS_ADMIN ] © 2026 - ERREUR : LE PEUPLE A LU CES FICHIERS. INSCRIPTION SUR LES LISTES DÉTECTÉE. CONTRÔLE PERDU. [ SYS_ADMIN ]</p>
     </footer>
   </div>
 
-  <!-- js -->
+  <!-- JavaScript : placé en bas du body pour que tous les éléments de la page existent déjà quand il s'exécute -->
   <script>
-    /* passer de girly à dark et inversement */
+    /* basculerMode() : appelée par les deux boutons (onclick).
+       Si le body a la classe mode-girly, on l'enlève et on met mode-dark, sinon on fait l'inverse.
+       Le CSS s'occupe du reste : il cache une version, montre l'autre et change toutes les couleurs.
+       window.scrollTo(0, 0) remonte en haut de la page pour arriver sur l'en-tête de la nouvelle version. */
     function basculerMode() {
       const body = document.body;
       if (body.classList.contains('mode-girly')) {
@@ -587,7 +633,13 @@
       window.scrollTo(0, 0);
     }
 
-    /* compte à rebours : jours restants jusqu'à data-cible, affiché en J-xx */
+    /* majComptesARebours() : calcule les jours restants avant chaque date importante.
+       1. on prend la date du jour, remise à minuit (setHours) pour compter en jours entiers ;
+       2. on cherche tous les éléments qui ont la classe "compte-rebours" ;
+       3. pour chacun, on lit la date visée dans data-cible et on fait la différence en millisecondes,
+          divisée par 86400000 (le nombre de millisecondes dans une journée) ;
+       4. on affiche "J-xx" si la date arrive, "AUJOURD'HUI" le jour même, et "Passé" ensuite.
+       Comme le calcul se fait à chaque ouverture de la page, le compteur est toujours à jour. */
     function majComptesARebours() {
       const aujourdhui = new Date();
       aujourdhui.setHours(0, 0, 0, 0);
@@ -603,6 +655,7 @@
         }
       });
     }
+    /* on lance le calcul une première fois dès le chargement de la page */
     majComptesARebours();
   </script>
 </body>

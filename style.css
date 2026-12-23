@@ -1,6 +1,17 @@
-/* variables & thèmes */
+/* variables & thèmes
+   Tout le site repose sur des variables CSS (les --quelque-chose). Elles sont définies deux fois :
+   une fois pour le mode girly, une fois pour le mode dark. Le reste du fichier utilise seulement
+   var(--nom), donc quand le JavaScript change la classe du body, toutes les couleurs et les polices
+   changent d'un coup sans qu'on ait besoin de réécrire chaque règle. */
 
-/* mode girly : fond rose + radial-gradient pour faire des pois blancs. fredoka pour le texte, pacifico pour les titres */
+/* mode girly : quand le body a la classe "mode-girly", on donne aux variables les valeurs roses.
+   --rose, --bonbon, --pale, --violet, --ciel : la palette pastel.
+   --texte : couleur du texte (un bordeaux foncé, plus lisible que le rose sur fond clair).
+   --blanc : fond des fenêtres.
+   --fond-body : fond rose bonbon + un radial-gradient qui dessine un petit rond blanc de 2px,
+   répété tous les 26px, ce qui donne le motif à pois.
+   --font-principal (Fredoka) sert pour le texte, --font-titre (Pacifico) pour les gros titres.
+   Les polices après la virgule sont des polices de secours si Google Fonts ne charge pas. */
 body.mode-girly {
   --rose: #ff4fa3;
   --bonbon: #ffc2e2;
@@ -14,28 +25,40 @@ body.mode-girly {
   --font-titre: "Pacifico", "Brush Script MT", cursive;
 }
 
-/* mode dark : mêmes variables, autres valeurs. fira code + vt323 pour le côté terminal */
+/* mode dark : exactement les mêmes noms de variables, mais avec des valeurs "terminal de hacker".
+   Le rose devient un rouge d'alerte, le violet devient un vert néon, et --blanc devient noir
+   (c'est le fond des fenêtres, donc les fenêtres deviennent noires).
+   --fond-body : un linear-gradient de 4px de haut répété sur toute la page, une moitié presque noire
+   et une moitié très légèrement verte, ce qui crée des fines lignes horizontales.
+   Polices : Fira Code (police de code) pour le texte et VT323 (style vieux écran) pour les titres. */
 body.mode-dark {
-  --rose: #ff0055;         /* rouge glitch */
-  --bonbon: #0d0208;       /* fond noir matrix */
-  --pale: #1a0915;         /* zone de texte sombre */
-  --violet: #00ff66;       /* vert néon */
-  --ciel: #00f0ff;
-  --texte: #00ff66;        /* texte vert */
-  --blanc: #000000;        /* fond des boîtes noir */
+  --rose: #ff0055;         /* rouge glitch, pour les alertes et les bordures */
+  --bonbon: #0d0208;       /* fond noir façon matrix */
+  --pale: #1a0915;         /* fond des petites boîtes (chiffres, horloges) */
+  --violet: #00ff66;       /* vert néon, la couleur d'accent du mode dark */
+  --ciel: #00f0ff;         /* cyan, gardé pour avoir la même liste de variables que le mode girly */
+  --texte: #00ff66;        /* texte en vert */
+  --blanc: #000000;        /* fond des fenêtres, noir en mode dark */
   --fond-body: #05020a linear-gradient(0deg, rgba(0, 0, 0, 0.8) 50%, rgba(0, 255, 102, 0.05) 50%) 0 0 / 100% 4px;
   --font-principal: "Fira Code", monospace, sans-serif;
   --font-titre: "VT323", monospace, sans-serif;
 }
 
-/* reset des marges du navigateur + box-sizing: border-box (padding et bordure comptés dans la largeur) */
-
+/* reset : le sélecteur * vise tous les éléments de la page.
+   On enlève les marges et les paddings que chaque navigateur ajoute par défaut (sinon le rendu
+   change d'un navigateur à l'autre).
+   box-sizing: border-box veut dire que le padding et la bordure sont comptés dans la largeur :
+   une boîte de 300px fait vraiment 300px, même avec une bordure de 3px. */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-/* les variables sont branchées ici, quand le js change la classe du body tout suit. interligne plus large pour lire mieux + fondu de 0.3s au changement de mode */
+
+/* body : c'est ici que les variables sont "branchées" sur la page.
+   font-family, color et background lisent les variables, donc ils changent avec le mode.
+   line-height: 1.6 espace les lignes pour que les longs textes soient plus agréables à lire.
+   transition: all 0.3s fait un petit fondu de 0,3 seconde quand on passe d'un mode à l'autre. */
 body {
   font-family: var(--font-principal);
   line-height: 1.6;
@@ -43,17 +66,26 @@ body {
   background: var(--fond-body);
   transition: all 0.3s ease;
 }
-/* liens en --violet (pastel en girly, vert en dark) et en demi-gras */
-a { 
-  color: var(--violet); 
-  font-weight: 500; 
+
+/* liens : couleur --violet (violet pastel en girly, vert néon en dark) et texte en demi-gras
+   (font-weight 500) pour qu'on les repère dans le texte. */
+a {
+  color: var(--violet);
+  font-weight: 500;
 }
 
-/* affichage des vues */
+/* affichage des vues : la page contient les deux versions du blog en même temps (#vue-girly et
+   #vue-dark). Selon la classe du body, on cache celle qui ne doit pas être visible avec
+   display: none. C'est ce qui permet au bouton de basculer d'une page à l'autre sans recharger. */
 body.mode-girly #vue-dark { display: none; }
 body.mode-dark #vue-girly { display: none; }
 
-/* effet scanlines crt en dark : calque fixe sur tout l'écran (même quand on scrolle), bandes transparentes / un peu sombres */
+/* effet écran cathodique (CRT), seulement en mode dark.
+   Le div .crt-overlay est posé par-dessus toute la page :
+   - position: fixed + top/left 0 + 100vw/100vh : il couvre tout l'écran et reste en place quand on scrolle ;
+   - le linear-gradient de 4px répété fait des bandes transparentes et des bandes un peu sombres (les "scanlines") ;
+   - z-index: 999 le place au-dessus de tout le reste ;
+   - pointer-events: none laisse passer les clics, sinon on ne pourrait plus cliquer sur les liens en dessous. */
 body.mode-dark .crt-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
@@ -63,12 +95,17 @@ body.mode-dark .crt-overlay {
   pointer-events: none;
 }
 
-/* bouton pour changer de mode, un peu décollé vers le bas */
-
+/* conteneur du bouton de bascule : il ajoute juste de l'espace (1.5rem) entre le sous-titre et le bouton. */
 .portail-container {
   margin-top: 1.5rem;
 }
-/* couleurs, police en gras, main au survol, ombre douce + transition zoom/couleurs */
+
+/* bouton de bascule girly / dark.
+   Fond violet, texte noir en gras, bordure rose de 3px.
+   border-radius: 50px arrondit complètement les bords (forme de pilule).
+   cursor: pointer affiche la petite main au survol, pour montrer qu'on peut cliquer.
+   box-shadow ajoute une ombre douce en dessous.
+   transition prépare l'animation du zoom (transform) et du changement de couleur. */
 .bouton-switch {
   background: var(--violet);
   color: #000;
@@ -82,11 +119,14 @@ body.mode-dark .crt-overlay {
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   transition: transform 0.2s, background-color 0.3s;
 }
-/* petit zoom au survol */
+
+/* survol du bouton : scale(1.05) l'agrandit de 5 %, grâce à la transition ça se fait en douceur. */
 .bouton-switch:hover {
   transform: scale(1.05);
 }
-/* en dark on inverse : fond rouge, texte blanc, bordure verte */
+
+/* bouton en mode dark : on inverse les rôles. Fond rouge, texte blanc, bordure verte,
+   coins carrés (border-radius 0), texte en majuscules et une lueur rouge autour (box-shadow sans décalage). */
 body.mode-dark .bouton-switch {
   background: var(--rose);
   color: #fff;
@@ -96,13 +136,15 @@ body.mode-dark .bouton-switch {
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* en-tête centré avec un peu d'espace */
-
+/* en-tête (.haut) : tout le contenu est centré, avec de l'espace en haut (2.5rem),
+   sur les côtés (1rem) et en bas (1.5rem). */
 .haut {
   text-align: center;
   padding: 2.5rem 1rem 1.5rem;
 }
-/* ligne déco au-dessus du titre : lettres espacées + petite lueur */
+
+/* ligne décorative au-dessus du titre (les étoiles en girly, le texte "terminal" en dark).
+   letter-spacing écarte les caractères, et text-shadow sans décalage crée une petite lueur rose. */
 .etoiles {
   color: var(--violet);
   letter-spacing: 0.5rem;
@@ -110,6 +152,10 @@ body.mode-dark .bouton-switch {
   text-shadow: 0 0 8px var(--rose);
 }
 
+/* grand titre h1, valable pour les deux modes.
+   Il utilise la police des titres. clamp(2rem, 7vw, 4rem) rend la taille responsive :
+   7 % de la largeur de l'écran, mais jamais moins de 2rem ni plus de 4rem.
+   text-shadow décale une copie violette de 3px pour donner du relief. */
 h1 {
   font-family: var(--font-titre);
   font-weight: 400;
@@ -118,12 +164,16 @@ h1 {
   color: var(--rose);
   text-shadow: 3px 3px 0 var(--violet);
 }
-/* titre blanc avec double ombre décalée, style pop années 2000 */
+
+/* titre en mode girly : on le passe en blanc et on empile deux ombres (rose à 3px, violet à 6px)
+   pour un effet pop années 2000. Cette règle est plus précise que "h1", donc elle passe devant. */
 body.mode-girly h1 {
   color: #ffffff;
   text-shadow: 3px 3px 0 var(--rose), 6px 6px 0 var(--violet);
 }
-/* sous-titre en badge pointillé en girly, en dark coins coupés pour faire plus strict */
+
+/* sous-titre : display: inline-block fait que le fond ne prend que la largeur du texte.
+   Avec la bordure en pointillés (dashed) et border-radius: 999px, ça ressemble à un badge arrondi. */
 .sous-titre {
   display: inline-block;
   margin-top: 1.2rem;
@@ -134,13 +184,17 @@ body.mode-girly h1 {
   color: var(--texte);
 }
 
+/* sous-titre en mode dark : coins carrés et bordure pleine, pour un cadre plus strict façon terminal. */
 body.mode-dark .sous-titre {
   border-radius: 0px;
   border-style: solid;
 }
 
-/* bandeau qui défile : rien ne dépasse, texte sur une seule ligne, fond rose (rouge en dark), texte blanc, bordures haut/bas */
-
+/* bandeau défilant (flash info).
+   overflow: hidden cache le texte qui dépasse du bandeau.
+   white-space: nowrap empêche le texte de revenir à la ligne, il reste sur une seule ligne.
+   Fond rose (rouge en dark), texte blanc, une bordure en haut et en bas (border-block),
+   un peu d'espace vertical et le texte en gras. */
 .ticker {
   overflow: hidden;
   white-space: nowrap;
@@ -150,19 +204,28 @@ body.mode-dark .sous-titre {
   padding: 0.4rem 0;
   font-weight: bold;
 }
-/* le texte part de la droite hors écran et défile en boucle à vitesse constante */
+
+/* texte du bandeau.
+   display: inline-block est nécessaire pour pouvoir lui appliquer un transform.
+   padding-left: 100% le pousse complètement à droite, hors de l'écran, au départ.
+   animation lance "defile" en 40 secondes, à vitesse constante (linear), en boucle (infinite). */
 .ticker span {
   display: inline-block;
   padding-left: 100%;
   animation: defile 40s linear infinite;
 }
-/* animation : le span glisse vers la gauche de toute sa largeur */
+
+/* animation "defile" : à la fin, le texte a glissé vers la gauche de toute sa propre largeur
+   (translateX(-100%)). Ensuite l'animation recommence, ce qui donne le défilement continu. */
 @keyframes defile {
   to { transform: translateX(-100%); }
 }
 
-/* mise en page : contenu centré, largeur max, 2 colonnes, les cartes ne s'étirent pas en hauteur */
-
+/* grille principale de la page.
+   max-width + margin auto : le contenu est centré et ne dépasse pas 68rem sur les grands écrans.
+   display: grid avec 2fr 1fr : deux colonnes, celle de gauche (articles) deux fois plus large
+   que celle de droite (barre latérale).
+   gap espace les colonnes, align-items: start évite que les colonnes s'étirent à la même hauteur. */
 .page {
   max-width: 68rem;
   margin: 2rem auto;
@@ -173,11 +236,17 @@ body.mode-dark .sous-titre {
   align-items: start;
 }
 
-main, aside { 
-  display: grid; 
-  gap: 1.5rem; 
+/* colonnes main (articles) et aside (barre latérale) : elles sont aussi en grille,
+   pour empiler les fenêtres les unes sous les autres avec 1.5rem d'espace entre chacune. */
+main, aside {
+  display: grid;
+  gap: 1.5rem;
 }
-/* fenêtres : coins arrondis + ombre décalée. en dark plus d'arrondi et ombre rouge */
+
+/* fenêtres (chaque article ou bloc de la barre latérale).
+   Fond --blanc, bordure rose, coins arrondis, et une ombre violette décalée de 6px sans flou,
+   ce qui donne un effet "carte posée sur la page".
+   overflow: hidden coupe le dégradé de la barre de titre pour qu'il suive les coins arrondis. */
 .fenetre {
   background: var(--blanc);
   border: 3px solid var(--rose);
@@ -186,11 +255,16 @@ main, aside {
   overflow: hidden;
 }
 
+/* fenêtres en mode dark : plus d'arrondi, et l'ombre devient rouge et un peu plus courte (4px). */
 body.mode-dark .fenetre {
   border-radius: 0px;
   box-shadow: 4px 4px 0 var(--rose);
 }
-/* barre de titre façon fenêtre système : titre à gauche, faux boutons – ▢ × ajoutés à droite, dégradé, texte noir */
+
+/* barre de titre des fenêtres (le h2), qui imite une fenêtre d'ordinateur.
+   display: flex + justify-content: space-between : le titre va à gauche et les faux boutons
+   (ajoutés juste en dessous avec ::after) vont à droite.
+   Le fond est un dégradé horizontal du rose vers le violet, le texte est blanc. */
 .fenetre h2 {
   display: flex;
   justify-content: space-between;
@@ -202,36 +276,47 @@ body.mode-dark .fenetre {
   background: linear-gradient(90deg, var(--rose), var(--violet));
 }
 
+/* barre de titre en mode dark : texte noir (pour rester lisible sur le dégradé rouge/vert),
+   police VT323 et taille un peu plus grande parce que cette police est petite. */
 body.mode-dark .fenetre h2 {
   color: #000;
   font-family: var(--font-titre);
   font-size: 1.4rem;
 }
 
+/* faux boutons de fenêtre : ::after ajoute automatiquement "– □ ×" à la fin de chaque titre,
+   sans avoir à l'écrire dans le HTML. letter-spacing les écarte un peu. */
 .fenetre h2::after {
   content: "– □ ×";
   letter-spacing: 0.3rem;
   font-size: 0.9rem;
 }
-/* marges intérieures, et marge en haut seulement pour les listes qui suivent un paragraphe */
-.corps { 
-  padding: 1.2rem 1.4rem; 
+
+/* contenu des fenêtres (.corps) : marges intérieures pour que le texte ne colle pas aux bords. */
+.corps {
+  padding: 1.2rem 1.4rem;
 }
 
-.corps p + p, .corps p + ul { 
-  margin-top: 0.8rem; 
+/* espace entre deux paragraphes qui se suivent, ou entre un paragraphe et la liste qui vient après.
+   Le "+" veut dire "l'élément juste après", donc le premier paragraphe n'a pas de marge en haut. */
+.corps p + p, .corps p + ul {
+  margin-top: 0.8rem;
 }
 
-.corps ul { 
-  list-style: none; 
+/* listes : on enlève les puces rondes par défaut, pour mettre nos propres symboles juste en dessous. */
+.corps ul {
+  list-style: none;
 }
 
-.corps li { 
-  padding-left: 1.6rem; 
-  position: relative; 
-  margin-top: 0.5rem; 
+/* éléments de liste : un padding à gauche pour laisser la place au symbole, et position: relative
+   pour pouvoir placer ce symbole par rapport à chaque ligne. */
+.corps li {
+  padding-left: 1.6rem;
+  position: relative;
+  margin-top: 0.5rem;
 }
 
+/* symbole devant chaque élément de liste : un petit cœur rose, placé tout à gauche avec position: absolute. */
 .corps li::before {
   content: "♡";
   color: var(--rose);
@@ -239,13 +324,14 @@ body.mode-dark .fenetre h2 {
   left: 0;
 }
 
+/* en mode dark, le cœur est remplacé par un ">" vert, comme une invite de commande. */
 body.mode-dark .corps li::before {
   content: ">";
   color: var(--violet);
 }
 
-/* chiffres clés & horloge : petites boîtes centrées, sans arrondi en dark (look terminal) */
-
+/* chiffres clés et horloges de la barre latérale : chaque paragraphe de .stats et chaque .horloge
+   devient une petite boîte centrée, avec un fond pâle, des coins arrondis et une fine bordure rose. */
 .stats p, .horloge {
   background: var(--pale);
   border-radius: 10px;
@@ -254,10 +340,14 @@ body.mode-dark .corps li::before {
   border: 1px solid var(--rose);
 }
 
+/* les mêmes boîtes en mode dark : coins carrés pour coller au style terminal. */
 body.mode-dark .stats p, body.mode-dark .horloge {
   border-radius: 0px;
 }
-/* le chiffre sur sa propre ligne, au-dessus du texte, avec la police d'affichage et la couleur accent */
+
+/* le gros chiffre de chaque statistique (le strong).
+   display: block le met sur sa propre ligne, au-dessus de l'explication.
+   Il prend la police des titres, une grande taille (2rem) et la couleur d'accent. */
 .stats strong {
   display: block;
   font-family: var(--font-titre);
@@ -266,27 +356,31 @@ body.mode-dark .stats p, body.mode-dark .horloge {
   line-height: 1.2;
   color: var(--rose);
 }
-/* espace entre deux blocs, intitulé en couleur, majuscule à chaque mot */
-.horloge + .horloge { 
-  margin-top: 0.8rem; 
+
+/* espace entre deux horloges qui se suivent (pas au-dessus de la première). */
+.horloge + .horloge {
+  margin-top: 0.8rem;
 }
 
-.horloge h3 { 
-  color: var(--violet); 
+/* intitulé de chaque horloge (le h3) en couleur violette (verte en dark). */
+.horloge h3 {
+  color: var(--violet);
 }
 
-.heure { 
-  font-size: 1.8rem; 
-  font-weight: 600; 
-  color: var(--rose); 
+/* la grosse valeur affichée dans l'horloge (par exemple J-79) : grande, en gras et en rose. */
+.heure {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--rose);
 }
 
-.date { 
-  text-transform: capitalize; 
+/* petite ligne sous l'horloge : capitalize met une majuscule au début de chaque mot. */
+.date {
+  text-transform: capitalize;
 }
 
-/* pied de page & responsive : texte centré, fond rose, texte blanc, bordure en haut. en dark texte noir en gras pour le contraste */
-
+/* pied de page : texte centré, fond rose (rouge en dark), texte blanc, une bordure violette
+   en haut pour le séparer du contenu, et 2rem d'espace au-dessus. */
 .pied {
   text-align: center;
   background: var(--rose);
@@ -296,35 +390,48 @@ body.mode-dark .stats p, body.mode-dark .horloge {
   margin-top: 2rem;
 }
 
+/* pied de page en mode dark : le blanc sur rouge flashy se lit mal, donc texte noir et en gras. */
 body.mode-dark .pied {
   color: #000;
   font-weight: bold;
 }
-/* contour épais autour des liens seulement quand on navigue au clavier */
-a:focus-visible { 
-  outline: 3px solid var(--violet); 
-  outline-offset: 3px; 
+
+/* accessibilité : quand on navigue au clavier (touche Tab), le lien sélectionné reçoit un contour
+   épais, un peu décalé. :focus-visible ne s'active pas au clic de la souris, seulement au clavier. */
+a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
 }
-/* sur petit écran : 1 seule colonne, la colonne de droite passe sous les articles */
+
+/* responsive : sur un écran de 800px de large ou moins (téléphone, petite tablette), la grille
+   passe à une seule colonne. La barre latérale se retrouve alors sous les articles. */
 @media (max-width: 800px) {
   .page { grid-template-columns: 1fr; }
 }
-/* prefers-reduced-motion : on coupe l'animation du bandeau et on le rend scrollable à la main */
+
+/* accessibilité : si la personne a activé "réduire les animations" dans son système,
+   on arrête le défilement du bandeau, on enlève le décalage de départ, et on permet
+   de faire défiler le texte à la main (overflow-x: auto) au lieu de le cacher. */
 @media (prefers-reduced-motion: reduce) {
   .ticker span { animation: none; padding-left: 0; }
   .ticker { overflow-x: auto; }
 }
 
-/* ajouts pour le dossier automne 2026 (mêmes variables qu'au-dessus donc ça s'adapte tout seul girly/dark) */
+/* ajouts pour le dossier automne 2026
+   Les règles ci-dessous servent aux nouveaux éléments de la page (notes, encadré du vote,
+   boutons-liens, chronologie, sources, sommaire). Elles utilisent les mêmes variables que le reste,
+   donc elles changent toutes seules de style entre le mode girly et le mode dark. */
 
-/* petites notes en italique (précisions sur les chiffres etc) */
+/* notes : petits textes de précision (sur les chiffres, les sources, la date du récap).
+   Un peu plus petits, en italique et légèrement transparents (opacity) pour être plus discrets. */
 .note {
   font-size: 0.9rem;
   font-style: italic;
   opacity: 0.85;
 }
 
-/* encadré des dates du vote, pointillés comme le sous-titre */
+/* encadré des dates importantes du vote : fond pâle et bordure rose en pointillés,
+   comme le sous-titre, pour attirer l'oeil. margin-bottom l'écarte du texte qui suit. */
 .encadre {
   background: var(--pale);
   border: 2px dashed var(--rose);
@@ -333,13 +440,17 @@ a:focus-visible {
   margin-bottom: 0.8rem;
 }
 
+/* encadré en mode dark : coins carrés, bordure pleine et lueur rouge autour, comme une alerte système. */
 body.mode-dark .encadre {
   border-radius: 0px;
   border-style: solid;
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* liens bouton, même look que le bouton switch */
+/* liens en forme de bouton (vérifier son inscription, faire une procuration).
+   Même look que le bouton de bascule : forme de pilule, fond violet, bordure rose, texte noir en gras.
+   text-decoration: none enlève le soulignement des liens. display: inline-block permet de leur
+   donner des marges et un padding comme un vrai bouton, tout en les gardant côte à côte. */
 .bouton-lien {
   display: inline-block;
   margin: 0.3rem 0.4rem 0.3rem 0;
@@ -353,10 +464,12 @@ body.mode-dark .encadre {
   transition: transform 0.2s;
 }
 
+/* survol des boutons-liens : petit zoom de 5 %, comme le bouton de bascule. */
 .bouton-lien:hover {
   transform: scale(1.05);
 }
 
+/* boutons-liens en mode dark : fond rouge, texte blanc, bordure verte, coins carrés et lueur rouge. */
 body.mode-dark .bouton-lien {
   background: var(--rose);
   color: #fff;
@@ -365,55 +478,65 @@ body.mode-dark .bouton-lien {
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* chrono : dates en couleur pour les voir direct */
+/* chronologie : la date est le premier strong de chaque ligne (:first-child),
+   on la met en rose pour qu'on puisse parcourir les dates d'un coup d'oeil. */
 .chrono li strong:first-child {
   color: var(--rose);
 }
 
-/* sources en plus petit + les liens trop longs passent à la ligne */
+/* liste des sources : texte plus petit, et overflow-wrap: anywhere autorise les très longs liens
+   à passer à la ligne au lieu de dépasser de la fenêtre (surtout sur téléphone). */
 .sources {
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
 
-/* sommaire : souligné seulement au survol */
+/* liens du sommaire : pas soulignés par défaut, pour que la liste reste propre... */
 .sommaire a {
   text-decoration: none;
 }
 
+/* ...et soulignés seulement quand on passe la souris dessus, pour montrer qu'on peut cliquer. */
 .sommaire a:hover {
   text-decoration: underline;
 }
 
-/* scroll doux + un peu d'espace pour pas coller le titre en haut */
+/* défilement doux : quand on clique sur un lien du sommaire, la page glisse jusqu'à l'article
+   au lieu de sauter d'un coup. */
 html {
   scroll-behavior: smooth;
 }
 
+/* quand on arrive sur un article par le sommaire, on garde 1rem d'espace au-dessus
+   pour que le titre ne colle pas au bord de l'écran. [id] vise seulement les fenêtres qui ont un id. */
 .fenetre[id] {
   scroll-margin-top: 1rem;
 }
 
-/* le vert néon sur des gros paragraphes ça pique les yeux, j'éclaircis un peu */
+/* lisibilité en mode dark : le vert néon pur fatigue les yeux sur de longs paragraphes,
+   donc le texte des paragraphes et des listes passe en vert plus clair et plus doux. */
 body.mode-dark .corps p,
 body.mode-dark .corps li {
   color: #b9ffd2;
 }
 
+/* les mots en gras gardent le vert néon en mode dark, pour ressortir sur le vert plus doux. */
 body.mode-dark .corps strong {
   color: var(--violet);
 }
 
+/* si les animations sont réduites dans le système, on désactive aussi le défilement doux. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
-/* espace après les listes */
+/* espace entre une liste et le paragraphe qui la suit (la règle du haut ne gérait que l'inverse). */
 .corps ul + p {
   margin-top: 0.8rem;
 }
 
-/* les gros chiffres restent rouges en dark */
+/* les gros chiffres de la barre latérale restent rouges en mode dark. Sans cette règle,
+   la règle "body.mode-dark .corps strong" juste au-dessus les passerait en vert. */
 body.mode-dark .stats strong {
   color: var(--rose);
 }
