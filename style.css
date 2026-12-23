@@ -366,3 +366,108 @@ a:focus-visible {
   .ticker span { animation: none; padding-left: 0; }
   .ticker { overflow-x: auto; }
 }
+
+/* ========================================== */
+/* AJOUTS POUR LE DOSSIER "AUTOMNE 2026" : mêmes variables que le reste, donc chaque élément change tout seul de style entre Girly et Dark */
+/* ========================================== */
+
+/* Petite note en italique, un peu plus discrète (précisions, mises en garde sur les chiffres) */
+.note {
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Encadré d'alerte (dates du vote) : fond pâle, bordure en pointillés comme le sous-titre */
+.encadre {
+  background: var(--pale);
+  border: 2px dashed var(--rose);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+body.mode-dark .encadre {
+  border-radius: 0px;
+  border-style: solid;
+  box-shadow: 0 0 10px var(--rose);
+}
+
+/* Liens en forme de bouton : reprend le look du bouton de bascule (pilule en Girly, rectangle néon en Dark) */
+.bouton-lien {
+  display: inline-block;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  padding: 0.5rem 1.1rem;
+  background: var(--violet);
+  color: #000;
+  border: 3px solid var(--rose);
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.bouton-lien:hover {
+  transform: scale(1.05);
+}
+
+body.mode-dark .bouton-lien {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--violet);
+  border-radius: 0px;
+  box-shadow: 0 0 10px var(--rose);
+}
+
+/* Chronologie : les dates en couleur pour qu'on les repère d'un coup d'œil */
+.chrono li strong:first-child {
+  color: var(--rose);
+}
+
+/* Liste des sources : texte plus petit, les longs liens peuvent passer à la ligne */
+.sources {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* Sommaire : liens sans soulignement, soulignés seulement au survol */
+.sommaire a {
+  text-decoration: none;
+}
+
+.sommaire a:hover {
+  text-decoration: underline;
+}
+
+/* Défilement doux quand on clique sur un lien du sommaire, et espace pour ne pas coller le titre au bord */
+html {
+  scroll-behavior: smooth;
+}
+
+.fenetre[id] {
+  scroll-margin-top: 1rem;
+}
+
+/* Lisibilité : un texte vert néon très long fatigue les yeux, on l'éclaircit très légèrement dans les paragraphes */
+body.mode-dark .corps p,
+body.mode-dark .corps li {
+  color: #b9ffd2;
+}
+
+body.mode-dark .corps strong {
+  color: var(--violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Espace entre une liste et le paragraphe qui la suit */
+.corps ul + p {
+  margin-top: 0.8rem;
+}
+
+/* Les gros chiffres de la colonne de droite gardent leur couleur rouge alerte en mode Dark */
+body.mode-dark .stats strong {
+  color: var(--rose);
+}

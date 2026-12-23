@@ -1,18 +1,20 @@
- <!-- ========================================== -->
-  <!-- En-tête : Un document HTML5 en français, garantit l'affichage correct des accents, emojis et l'adaptation mobile, 
-  <!-- ========================================== -->
 <!DOCTYPE html>
+<!-- ========================================== -->
+<!-- En-tête : Un document HTML5 en français, garantit l'affichage correct des accents, emojis et l'adaptation mobile.
+     (Le commentaire est placé APRÈS le DOCTYPE : avant, il ferait passer le navigateur en "mode quirks".) -->
+<!-- ========================================== -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Girly vs Dark Web</title>
-  
+  <meta name="description" content="Le mouvement social de l'automne 2026 en France depuis le 17 octobre : contexte, chronologie, violences policières, lois votées, réponse de l'État, et comment s'inscrire pour voter en 2027.">
+
   <!-- Polices Google Fonts : charge 4 polices adaptées aux deux univers-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&family=Fira+Code:wght@400;600&family=VT323&display=swap" rel="stylesheet">
-  
+
   <!-- Fichier CSS externe -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -25,95 +27,284 @@
     <header class="haut">
       <div class="etoiles">✧.｡.✦.｡.✧</div>
       <h1>Le Blog de Barbie Révolution</h1>
-      <div class="sous-titre">Paillettes, justice sociale & pavés ♡</div>
-*
-      ù
+      <div class="sous-titre">Paillettes, justice sociale &amp; pavés ♡ — Spécial automne 2026</div>
+
       <div class="portail-container">
         <button class="bouton-switch" onclick="basculerMode()">
           👁️ Entrer dans le Dark Web (Le Côté Obscur) 👁️
         </button>
       </div>
     </header>
- <!-- ========================================== -->
-  <!-- bandeau défilant façon flash info 
-  <!-- ========================================== -->
+
+    <!-- ========================================== -->
+    <!-- Bandeau défilant façon flash info -->
+    <!-- ========================================== -->
     <div class="ticker">
-      <span>★ FLASH INFO ★ Manifestation du 17 octobre 2026 : On était là, on était belles, et on était ÉNERVÉES ! ★ Ni patrie, ni patron, ni mari patron ★ Tout le monde déteste l'austérité ★</span>
+      <span>★ FLASH INFO ★ Depuis le 17 octobre 2026, des centaines de milliers de personnes dans la rue contre la vie chère ★ Budget 2027 adopté le 18 décembre… à coups de 49.3 ★ 83 enquêtes IGPN/IGGN ouvertes au 30 octobre ★ Présidentielle 2027 : inscris-toi sur les listes avant le 12 mars ! ★ Tout le monde déteste l'austérité ★</span>
     </div>
-<!-- ========================================== -->
-  <!-- Grille principale divisée en deux colonnes : 3 articles, barre latérale avec deux widgets et mention de fin de page
-  <!-- ========================================== -->
+
+    <!-- ========================================== -->
+    <!-- Grille principale divisée en deux colonnes : les articles à gauche, la barre latérale (sommaire, chiffres, agenda) à droite -->
+    <!-- ========================================== -->
     <div class="page">
       <main>
-        <article class="fenetre">
-          <h2>17 Octobre : Paillettes sur le macadam !</h2>
+
+        <!-- ARTICLE 1 : édito -->
+        <article class="fenetre" id="g-edito">
+          <h2>Depuis le 17 octobre : on lâche RIEN 💅</h2>
           <div class="corps">
             <p>
-              Hello mes p'tits chats ! Aujourd'hui on met de côté les tutos gloss pour parler d'un sujet beaucoup plus pressing : <strong>la manif d'hier !</strong> Parce que oui, avoir un outfit ultra mignon n'empêche absolument pas de vouloir renverser le capitalisme de connivence. 💅✨
+              Hello mes p'tits chats ! Ça fait maintenant <strong>plus de deux mois</strong> que la France est dans la rue. Le 17 octobre, c'était le grand départ : entre <strong>550 000</strong> (chiffre du ministère de l'Intérieur) et <strong>800 000</strong> personnes (chiffre des syndicats) ont défilé dans tout le pays. Et depuis, on enchaîne les samedis, les grèves, les blocages de lycées et les rassemblements.
             </p>
             <p>
-              Hier, c'était le 17 octobre 2026, et devinez quoi ? On était des dizaines de milliers dans la rue à scander ce qu'on répète depuis des mois pendant que nos dirigeants font semblant de ne pas entendre (spoiler : le problème n'est pas vos oreilles, c'est votre mauvaise foi).
+              Aujourd'hui, pas de tuto gloss : on fait le <strong>récap complet</strong>. Le contexte, la chronologie, les victimes, les lois votées pendant qu'on manifestait, ce que fait l'État… et surtout <strong>comment transformer la colère en bulletin de vote</strong>. Parce qu'avoir un outfit ultra mignon n'a jamais empêché de vouloir une société plus juste. ✨
             </p>
+            <p class="note">Tous les chiffres viennent de sources citées en bas de page. Quand la police et les syndicats ne sont pas d'accord (spoiler : toujours), on donne les deux.</p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 2 : contexte -->
+        <article class="fenetre" id="g-contexte">
+          <h2>Le contexte : pourquoi on est dans la rue ♡</h2>
+          <div class="corps">
+            <p>Petit rappel pour celles et ceux qui arrivent :</p>
+            <ul>
+              <li><strong>La vie chère.</strong> Le choc pétrolier de 2026 a fait flamber l'énergie et le carburant. Loyer, pâtes, plein d'essence : tout augmente, sauf les salaires.</li>
+              <li><strong>Les lycéen·nes ont ouvert le bal.</strong> Dès le début du mois d'octobre, des lycées sont bloqués partout en France. Le mouvement s'élargit ensuite aux étudiant·es, aux salarié·es et aux fonctionnaires.</li>
+              <li><strong>Un appel parti des réseaux.</strong> L'appel au 17 octobre aurait été lancé sur TikTok en septembre, puis repris par des collectifs, des syndicats et des organisations de jeunesse. Résultat : environ <strong>1 000 points de rassemblement</strong> annoncés ce jour-là.</li>
+              <li><strong>Le budget 2027.</strong> Pendant ce temps, le gouvernement prépare un budget d'économies : services publics, école, hôpital… Bref, l'austérité, encore.</li>
+            </ul>
             <p>
-              Franchement, voir nos politiques nous expliquer à la télé que <em>"le dialogue reste ouvert"</em> alors qu'ils envoient la garde prétorienne dès qu'on demande juste de pouvoir vivre dignement, c'est un grand 10/10 sur l'échelle de l'hypocrisie. Bravo les champions ! 🏆
+              <strong>L'enjeu politique, en clair :</strong> qui paie la crise ? Pour nous, la réponse est simple : pas celles et ceux qui galèrent déjà. On demande la hausse des salaires, le blocage des prix de première nécessité, des services publics financés, et une vraie justice fiscale. 🌹
             </p>
           </div>
         </article>
 
-        <article class="fenetre">
-          <h2>Les pépites du cortège ♡</h2>
+        <!-- ARTICLE 3 : chronologie -->
+        <article class="fenetre" id="g-chrono">
+          <h2>La chrono du mouvement 📅</h2>
           <div class="corps">
-            <p>Petit récap des meilleures ambiances et slogans de la journée :</p>
+            <p>Les grandes dates depuis le 17 octobre (chiffres « Intérieur / organisateurs ») :</p>
+            <ul class="chrono">
+              <li><strong>Début octobre</strong> — Blocages de lycées. Le 1<sup>er</sup> octobre à Argenteuil, un lycéen de 16 ans est grièvement blessé à l'œil par un tir de LBD.</li>
+              <li><strong>Samedi 17 octobre</strong> — Journée nationale contre la vie chère : <strong>550 000 / 800 000</strong> manifestant·es. Bilan consolidé de l'Intérieur : 2 397 interpellations.</li>
+              <li><strong>Samedi 24 octobre</strong> — <strong>410 000 / 800 000</strong> manifestant·es, 1 435 interpellations.</li>
+              <li><strong>Samedi 31 octobre</strong> — <strong>320 000</strong> (dont 70 000 à Paris) selon l'Intérieur, près de <strong>500 000</strong> selon l'Intersyndicale de la jeunesse. 779 interpellations.</li>
+              <li><strong>Jeudi 5 novembre</strong> — Grève interprofessionnelle : <strong>575 000</strong> manifestant·es selon l'Intérieur, <strong>1,6 million</strong> selon la CGT. Près de 16 % de grévistes chez les enseignant·es.</li>
+              <li><strong>Samedi 7 novembre</strong> — « Acte IV » de la colère sociale.</li>
+              <li><strong>Lundi 9 novembre</strong> — « Conférence sociale » à Matignon avec syndicats et patronat.</li>
+              <li><strong>Samedi 28 novembre</strong> — 44 500 manifestant·es selon l'Intérieur.</li>
+              <li><strong>Mardi 1<sup>er</sup> décembre</strong> — Les 8 syndicats de la fonction publique appellent à la grève.</li>
+              <li><strong>11 décembre</strong> — Rassemblement devant Matignon. Le même jour, premier 49.3 sur le budget.</li>
+              <li><strong>17 → 20 décembre</strong> — Grève des agent·es d'Aéroports de Paris (Roissy, Orly).</li>
+              <li><strong>Samedi 19 décembre</strong> — <strong>73 000</strong> (dont 5 500 à Paris) selon l'Intérieur, <strong>100 000</strong> selon un syndicat étudiant ; 662 interpellations, et des manifs interdites dans certaines villes.</li>
+              <li><strong>24 et 25 décembre</strong> — Grèves des transports annoncées à Nice et Marseille.</li>
+            </ul>
+            <p class="note">Le chiffre baisse ? Oui, après deux mois de mobilisation, des jours de salaire perdus et les fêtes. Mais l'appel à continuer en 2027 est déjà lancé.</p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 4 : victimes et violences policières -->
+        <article class="fenetre" id="g-victimes">
+          <h2>Victimes &amp; violences policières 🖤</h2>
+          <div class="corps">
+            <p>
+              On ne peut pas faire de récap sans parler de celles et ceux qui ont payé le prix fort. <strong>Pensées à toutes les familles.</strong>
+            </p>
             <ul>
-              <li><strong>"Siamo tutti antifascisti"</strong> chanté en chœur par la foule (meilleure playlist que n'importe quel DJ set).</li>
-              <li>Les pancartes faites maison avec beaucoup plus de goût et d'effort que tout le budget communication du gouvernement.</li>
-              <li>Mention spéciale aux répliques sur le pouvoir d'achat : désolée mais l'inflation sur les pâtes et le loyer, c'est PAS du tout dans notre moodboard de l'automne 2026.</li>
-              <li>Le classique <em>"Grève, blocage, sauvage !"</em> parce qu'au bout d'un moment, les pétitions en ligne, ça va deux minutes.</li>
+              <li><strong>Christophe, 59 ans, d'Ivry-sur-Seine,</strong> est mort le 17 octobre en marge de la manifestation parisienne. Le parquet parle d'un « probable malaise » pendant les violences. Une information judiciaire a été ouverte, et sa famille a porté plainte contre les forces de l'ordre pour violences ayant entraîné la mort. <em>L'enquête est en cours : rien n'est établi à ce stade.</em> La famille cherche des témoins.</li>
+              <li><strong>Un second homme</strong> est mort dans la nuit du 18 au 19 octobre ; une autre enquête a été ouverte.</li>
+              <li><strong>Argenteuil, 1<sup>er</sup> octobre :</strong> un lycéen de 16 ans blessé à l'œil par un tir de LBD. Un policier a été mis en examen pour violences aggravées.</li>
+              <li><strong>Lycéen·nes blessé·es :</strong> un élève de 15 ans a perdu une main à cause d'une grenade à Lens ; un autre a reçu un tir de LBD dans les jambes devant son lycée à Sevran ; Enzo, 17 ans, a été blessé à la tête par un coup de matraque à Marseille.</li>
+              <li><strong>Rémi, 39 ans, podologue,</strong> a eu des dents cassées et le nez fracturé lors d'une charge policière le 31 octobre. Un avocat dit défendre <strong>17 personnes gravement blessées, dont 8 mutilées</strong>.</li>
+              <li><strong>83 enquêtes</strong> avaient été confiées à l'IGPN et à l'IGGN (les « polices des polices ») au 30 octobre.</li>
+            </ul>
+            <p>
+              Le ministère compte aussi des centaines de policiers et gendarmes blessés, et on ne s'en réjouit pas. Mais un État qui mutile des ados de 15 ans pour « maintenir l'ordre », ça pose une vraie question démocratique. <strong>Manifester est un droit, pas une prise de risque.</strong>
+            </p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 5 : est-ce qu'on nous écoute ? -->
+        <article class="fenetre" id="g-ecoute">
+          <h2>Est-ce qu'on nous écoute ? Spoiler : NON 🙄</h2>
+          <div class="corps">
+            <p>
+              Des centaines de milliers de personnes dans la rue, semaine après semaine. Et la réponse ?
+            </p>
+            <ul>
+              <li><strong>Une « conférence sociale »</strong> le 9 novembre à Matignon. Le Premier ministre Sébastien Lecornu reçoit les syndicats et le patronat… mais l'intersyndicale regrette qu'il n'y ait aucun rendez-vous pour les fonctionnaires et les jeunes.</li>
+              <li><strong>Un coup de pouce au Smic de 0,6 %</strong>, avancé au 1<sup>er</sup> décembre. Même la CFDT, pas franchement révolutionnaire, estime que les propositions « ne constituent pas de véritables avancées ».</li>
+              <li><strong>Le budget passé sans vote</strong> à l'Assemblée, grâce au 49.3. Difficile de faire plus clair comme message : « vous pouvez parler, on décide quand même ».</li>
+            </ul>
+            <p>Moralité : la rue fait bouger les lignes, mais tant que le rapport de force ne change pas dans les urnes, ils continueront à faire semblant de ne pas entendre. 💔</p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 6 : lois -->
+        <article class="fenetre" id="g-lois">
+          <h2>Les lois passées pendant qu'on manifestait ⚖️</h2>
+          <div class="corps">
+            <ul>
+              <li><strong>Budget de l'État et budget de la Sécu 2027</strong> : définitivement adoptés le <strong>18 décembre 2026</strong>, après des 49.3 en série (les 11, 14 et 16 décembre pour le budget de l'État) et le rejet de toutes les motions de censure. Objectif affiché : déficit à 5,0 % du PIB. Le Conseil constitutionnel doit encore se prononcer.</li>
+              <li><strong>Le 49.3, c'est quoi ?</strong> Un article de la Constitution qui permet au gouvernement de faire adopter un texte <em>sans vote</em> des député·es, sauf si une motion de censure le renverse. Selon un décompte, il a été utilisé <strong>sept fois en deux semaines</strong>.</li>
+              <li><strong>Le Smic</strong> : revalorisation de 0,6 % au 1<sup>er</sup> décembre au lieu du 1<sup>er</sup> janvier.</li>
+              <li><strong>Pour rappel, juste avant l'automne :</strong> en juillet 2026, le Parlement a adopté un projet de loi sur les « réponses immédiates aux phénomènes troublant l'ordre public ». Plus d'outils répressifs, toujours pas de hausse des salaires…</li>
             </ul>
           </div>
         </article>
 
-        <article class="fenetre">
-          <h2>Un message pour les comptables du gouvernement 🥰</h2>
+        <!-- ARTICLE 7 : que fait l'État ? -->
+        <article class="fenetre" id="g-etat">
+          <h2>Et l'État, il fait quoi ? 🚔</h2>
+          <div class="corps">
+            <ul>
+              <li><strong>Il envoie la police.</strong> Le ministre de l'Intérieur Laurent Nuñez mobilise <strong>70 000 policiers et gendarmes</strong> et promet une réponse « d'une extrême fermeté ».</li>
+              <li><strong>Il interpelle en masse.</strong> Rien que sur les journées des 17, 24 et 31 octobre et du 19 décembre, cela fait plus de <strong>5 000 interpellations</strong> selon les bilans officiels.</li>
+              <li><strong>Il interdit.</strong> Le 19 décembre, des manifestations ont été interdites dans plusieurs villes.</li>
+              <li><strong>Il négocie… à la marge.</strong> Une conférence sociale, un petit coup de pouce au Smic, et des annonces sur l'éducation jugées insuffisantes par les organisations mobilisées.</li>
+              <li><strong>Il fait passer son budget</strong> sans vote, par 49.3.</li>
+            </ul>
+            <p>Couper dans les services publics, « c'est nécessaire pour les finances ». Mobiliser 70 000 agents pour une journée de manif, bizarrement, y'a du budget. Les priorités sont fascinantes. 🏆</p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 8 : va voter ! -->
+        <article class="fenetre" id="g-vote">
+          <h2>RAPPEL IMPORTANT : VA VOTER 🗳️💖</h2>
+          <div class="corps">
+            <div class="encadre">
+              <p><strong>Présidentielle 2027 :</strong> 1<sup>er</sup> tour le <strong>18 avril</strong>, 2<sup>nd</sup> tour le <strong>2 mai 2027</strong> (dates à confirmer par décret).</p>
+              <p><strong>Date limite pour s'inscrire sur les listes électorales : vendredi 12 mars 2027.</strong></p>
+            </div>
+            <p><strong>Comment s'inscrire ? (3 façons)</strong></p>
+            <ul>
+              <li><strong>En ligne</strong> sur service-public.fr, avec FranceConnect. C'est gratuit, ça prend 5 minutes.</li>
+              <li><strong>En mairie</strong>, avec le formulaire Cerfa n° 12669.</li>
+              <li><strong>Par courrier</strong> à ta mairie, avec le même formulaire.</li>
+            </ul>
+            <p><strong>Ce qu'il te faut :</strong> une pièce d'identité valide et un justificatif de domicile de moins de 3 mois.</p>
+            <ul>
+              <li><strong>Tu as eu 18 ans ?</strong> Tu es normalement inscrit·e automatiquement si tu as fait ton recensement à 16 ans… mais <strong>vérifie</strong> !</li>
+              <li><strong>Tu as déménagé (ou tu es étudiant·e) ?</strong> Tu peux t'inscrire là où tu vis. Si tu as moins de 26 ans, tu peux aussi rester inscrit·e chez tes parents.</li>
+              <li><strong>Tu ne seras pas là le jour J ?</strong> Fais une procuration sur maprocuration.gouv.fr.</li>
+            </ul>
+            <p>
+              <a class="bouton-lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" target="_blank" rel="noopener">✨ Vérifier mon inscription ✨</a>
+              <a class="bouton-lien" href="https://www.maprocuration.gouv.fr/" target="_blank" rel="noopener">💌 Faire une procuration</a>
+            </p>
+            <p>La rue, c'est indispensable. Les urnes aussi. <strong>Les deux ensemble, c'est imbattable.</strong> Ne laisse personne décider à ta place. 💋</p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 9 : bonus — tes droits en manif -->
+        <article class="fenetre" id="g-droits">
+          <h2>Bonus : tes droits en manif 🛡️</h2>
+          <div class="corps">
+            <ul>
+              <li><strong>Filmer la police, c'est légal</strong> en France, tant qu'on ne gêne pas son intervention.</li>
+              <li><strong>En garde à vue</strong>, tu as le droit de te taire, de voir un·e avocat·e, un·e médecin, et de faire prévenir un proche.</li>
+              <li><strong>Ne viens jamais seul·e</strong>, note sur ton bras le numéro d'un·e avocat·e ou de la legal team locale, et prends du sérum physiologique.</li>
+              <li><strong>Blessé·e ?</strong> Fais-toi examiner tout de suite (certificat médical), garde les preuves, et tu peux saisir le Défenseur des droits ou porter plainte.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ARTICLE 10 : bonus — pourquoi les chiffres ne collent jamais -->
+        <article class="fenetre" id="g-chiffres">
+          <h2>Bonus : pourquoi les chiffres ne collent jamais 🔢</h2>
           <div class="corps">
             <p>
-              Apparemment, couper dans les services publics, l'éducation et la santé, c'était "nécessaire pour les finances". Par contre, fabriquer du gaz lacrymo en quantité industrielle, là bizarrement y'a du budget à rallonge ! Les priorités sont fascinantes.
+              Le 5 novembre : 575 000 manifestant·es pour l'Intérieur, 1,6 million pour la CGT. Qui ment ? En fait, <strong>personne ne compte pareil</strong> : la police compte souvent à un point fixe du cortège, les syndicats estiment tout le monde passé dans la journée, y compris les gens qui ne restent qu'un moment. Le bon réflexe : <strong>citer les deux chiffres et sa source</strong>. C'est ce qu'on fait ici. 😉
             </p>
-            <p>
-              On se revoit très vite à la prochaine grève. Bisous (sauf aux décideurs) ! 💖
-            </p>
+          </div>
+        </article>
+
+        <!-- ARTICLE 11 : sources -->
+        <article class="fenetre" id="g-sources">
+          <h2>Nos sources 📚</h2>
+          <div class="corps sources">
+            <ul>
+              <li><a href="https://www.ouest-france.fr/societe/manifestation/direct-manifestations-du-17-octobre-des-violences-a-paris-la-mairie-de-limoges-en-proie-aux-flammes-731bacb4-0b8e-4f3e-8689-991dabf2a5dc" target="_blank" rel="noopener">Ouest-France : manifestations du 17 octobre</a></li>
+              <li><a href="https://www.politiquematin.fr/manifestations-31-octobre-2026-320000-participants-511-interpellations-5-novembre" target="_blank" rel="noopener">Politique Matin : bilan du 31 octobre</a></li>
+              <li><a href="https://www.lejdd.fr/Societe/manifestations-du-31-octobre-policiers-et-gendarmes-blesses-violence-inouie-des-casseurs-le-bilan-des-autorites-187512" target="_blank" rel="noopener">Le JDD : bilan officiel du 31 octobre</a></li>
+              <li><a href="https://acteurspublics.fr/articles/pres-de-10-de-grevistes-dans-la-fonction-publique-detat/" target="_blank" rel="noopener">Acteurs publics : grévistes du 5 novembre</a></li>
+              <li><a href="https://www.thelocal.fr/20261105/france-workers-strike-and-march-for-dignified-wage" target="_blank" rel="noopener">The Local : grève du 5 novembre</a></li>
+              <li><a href="https://www.france24.com/fr/france/20261105-apr%C3%A8s-une-journ%C3%A9e-de-forte-mobilisation-en-france-lecornu-convoque-les-syndicats-et-le-patronat" target="_blank" rel="noopener">France 24 : Lecornu convoque syndicats et patronat</a></li>
+              <li><a href="https://www.franceinfo.fr/replay-radio/le-decryptage-eco/lutte-contre-la-vie-chere-et-hausse-des-salaires-le-gouvernement-rassure-quant-a-ses-promesses_8263364.html" target="_blank" rel="noopener">franceinfo : vie chère et salaires</a></li>
+              <li><a href="https://www.actu-alt-plus.com/idees-solutions/prochaine-manifestation-nationale-date-28-novembre-1er-decembre-2026/43836/" target="_blank" rel="noopener">Actu Alt+ : dates de fin novembre et décembre</a></li>
+              <li><a href="https://www.parismatch.be/actualites/monde/2026/12/19/mobilisation-en-france-un-nombre-de-manifestants-en-baisse-par-rapport-aux-rendez-vous-precedents-YMDNOS3SHNFFJGPPFAU6ZSMQTI/" target="_blank" rel="noopener">Paris Match Belgique : mobilisation du 19 décembre</a></li>
+              <li><a href="https://france3-regions.franceinfo.fr/economie/social/manifestation" target="_blank" rel="noopener">France 3 Régions : les manifs en région</a></li>
+              <li><a href="https://www.ouest-france.fr/societe/manifestation/violences-du-17-octobre-a-paris-une-enquete-ouverte-pour-expliquer-la-mort-dun-manifestants-samedi-68b919e2-cc72-11f1-bb5f-3dc5c0feacca" target="_blank" rel="noopener">Ouest-France : enquête sur la mort d'un manifestant</a></li>
+              <li><a href="https://www.ici.fr/infos/faits-divers-justice/blocage-des-lycees-36-enquetes-ont-ete-confiees-a-l-igpn-depuis-le-debut-du-mouvement-2568189" target="_blank" rel="noopener">ICI : les enquêtes confiées à l'IGPN</a></li>
+              <li><a href="https://www.sudradio.fr/societe/comment-on-se-reconstruit-dans-les-plaies-des-manifestants-gravement-blesses" target="_blank" rel="noopener">Sud Radio : témoignages de manifestant·es blessé·es</a></li>
+              <li><a href="https://www.ici.fr/infos/politique/les-budgets-de-la-secu-et-de-l-etat-pour-2027-definitivement-adopte-apres-le-rejet-des-motions-de-censure-par-les-deputes-9675460" target="_blank" rel="noopener">ICI : budgets 2027 définitivement adoptés</a></li>
+              <li><a href="https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53980" target="_blank" rel="noopener">Assemblée nationale : projet de loi ordre public</a></li>
+              <li><a href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr : présidentielle 2027, dates clés</a></li>
+            </ul>
+            <p class="note">Récap à jour au 23 décembre 2026. Les bilans officiels peuvent encore évoluer.</p>
           </div>
         </article>
       </main>
 
       <aside>
+        <!-- Sommaire : liens vers chaque article de la page -->
+        <section class="fenetre sommaire">
+          <h2>Sommaire</h2>
+          <div class="corps">
+            <ul>
+              <li><a href="#g-contexte">Le contexte</a></li>
+              <li><a href="#g-chrono">La chrono</a></li>
+              <li><a href="#g-victimes">Victimes &amp; violences</a></li>
+              <li><a href="#g-ecoute">On nous écoute ?</a></li>
+              <li><a href="#g-lois">Les lois votées</a></li>
+              <li><a href="#g-etat">Que fait l'État ?</a></li>
+              <li><a href="#g-vote">VA VOTER 🗳️</a></li>
+              <li><a href="#g-droits">Tes droits en manif</a></li>
+              <li><a href="#g-sources">Sources</a></li>
+            </ul>
+          </div>
+        </section>
+
         <section class="fenetre stats">
           <h2>Odomètre de la colère</h2>
           <div class="corps">
             <p>
-              <strong>100%</strong>
-              De seum accumulé face aux réformes actuelles.
+              <strong>800k</strong>
+              Manifestant·es le 17 octobre selon les syndicats (550 000 selon l'Intérieur).
             </p>
-            <p style="margin-top: 0.8rem;">
-              <strong>500k+</strong>
-              Manifestants vus par les Médias.<br>
-              Nous on a vu toute la France !
+            <p>
+              <strong>1,6 M</strong>
+              Dans la rue le 5 novembre selon la CGT (575 000 selon l'Intérieur).
+            </p>
+            <p>
+              <strong>83</strong>
+              Enquêtes IGPN / IGGN ouvertes au 30 octobre.
+            </p>
+            <p>
+              <strong>+0,6 %</strong>
+              Le « coup de pouce » au Smic. Oui, c'est tout.
             </p>
           </div>
         </section>
 
         <section class="fenetre">
-          <h2>Agenda Lutas</h2>
+          <h2>Agenda Luttes</h2>
           <div class="corps">
             <div class="horloge">
-              <h3>Prochain RDV</h3>
-              <div class="heure">08:00</div>
-              <div class="date">Piquet de grève local</div>
+              <h3>Inscription listes</h3>
+              <div class="heure compte-rebours" data-cible="2027-03-12">12/03</div>
+              <div class="date">Avant le 12 mars 2027</div>
+            </div>
+            <div class="horloge">
+              <h3>Présidentielle</h3>
+              <div class="heure compte-rebours" data-cible="2027-04-18">18/04</div>
+              <div class="date">1er tour le 18 avril 2027</div>
             </div>
             <div class="horloge">
               <h3>Mood du jour</h3>
               <div class="heure">100%</div>
-              <div class="date">Déterminée & Stylée</div>
+              <div class="date">Déterminée &amp; Stylée</div>
             </div>
           </div>
         </section>
@@ -121,24 +312,24 @@
     </div>
 
     <footer class="pied">
-      <p>© 2026 - Blog Fait avec du Rose, du Rouge et beaucoup de Solidarité ✊ Pink Power & Class Struggle !</p>
+      <p>© 2026 - Blog Fait avec du Rose, du Rouge et beaucoup de Solidarité ✊ Pink Power &amp; Class Struggle ! — Et n'oublie pas : inscris-toi avant le 12 mars 💖</p>
     </footer>
   </div>
 
 
   <!-- ========================================== -->
-  <!-- VERSION DARK WEB : Reprend exactement la même architecture que #vue-girly, mais en version contre-propagande, calque prévu en CSS pour un effet écran
+  <!-- VERSION DARK WEB : Reprend exactement la même architecture que #vue-girly, mais en version "fuite de fichiers du système", calque prévu en CSS pour un effet écran -->
   <!-- ========================================== -->
   <div id="vue-dark">
     <div class="crt-overlay"></div>
- <!-- ========================================== -->
-  <!-- <habillage système alerte + bouton retour vers le mode rose
-  <!-- ========================================== -->
+    <!-- ========================================== -->
+    <!-- Habillage système alerte + bouton retour vers le mode rose -->
+    <!-- ========================================== -->
     <header class="haut">
       <div class="etoiles">[ TERMINAL SYSTEM v4.09 - ACCESS: LEVEL 0 ]</div>
       <h1>CYBER_ANTAGONISTA</h1>
-      <div class="sous-titre">[ SYSTEME DE SURVEILLANCE & CONTRE-PROPAGANDE ]</div>
-      
+      <div class="sous-titre">[ FUITE DE DONNÉES : DOSSIER « AUTOMNE 2026 » DÉCLASSIFIÉ ]</div>
+
       <div class="portail-container">
         <button class="bouton-switch" onclick="basculerMode()">
           🎀 Retour au Blog Rose (Mode Bisounours) 🎀
@@ -147,64 +338,225 @@
     </header>
 
     <div class="ticker">
-      <span>[ALERT] REPRESSION EN COURS -- MITIGATION DE LA MANIFESTATION DU 17/10/2026 -- TRAÇAGE DES IP REBELLES -- BÂTIR PLUS DE PRISONS, MOINS D'ÉCOLES -- EFFACEMENT DE L'HISTOIRE EN COURS...</span>
+      <span>[ALERT] MOUVEMENT SOCIAL EN COURS DEPUIS LE 17/10/2026 -- 70 000 AGENTS DÉPLOYÉS -- BUDGET_2027 FORCÉ VIA 49.3 -- 83 ENQUÊTES IGPN/IGGN -- MENACE MAXIMALE DÉTECTÉE : CITOYENS INSCRITS SUR LES LISTES ÉLECTORALES AVANT LE 12/03/2027...</span>
     </div>
- <!-- ========================================== -->
-  <!-- Faux rapports, métriques financières et statuts de menace
-  <!-- ========================================== -->
+
+    <!-- ========================================== -->
+    <!-- Faux rapports système qui "fuitent" les vraies informations -->
+    <!-- ========================================== -->
     <div class="page">
       <main>
-        <article class="fenetre">
-          <h2>RAPPORT_SURVEILLANCE_171026.log</h2>
+
+        <article class="fenetre" id="d-edito">
+          <h2>LISEZ_MOI_AVANT_SUPPRESSION.txt</h2>
           <div class="corps">
             <p>
-              > <strong>ENTRÉE FICHIER #8892 :</strong> L'insurrection du 17 octobre 2026 a encore frappé. Leurs pancartes roses et leurs paillettes n'enrayeront pas la machine du profit illimité.
+              > <strong>MESSAGE D'UN LANCEUR D'ALERTE :</strong> ces fichiers ont été extraits du serveur central. Ils retracent le mouvement social parti le 17 octobre 2026 : <strong>550 000</strong> manifestant·es selon l'Intérieur, <strong>800 000</strong> selon les syndicats, rien que le premier jour.
             </p>
             <p>
-              > Nos algorithmes de prédiction économique confirment : les blocages perturbent le flux des capitaux. Recommandation : Augmentation des stocks de lacrymogène et déploiement de bots de désinformation sur les réseaux sociaux.
+              > Le système voulait vous faire croire que « tout est sous contrôle ». Lisez, partagez, puis <strong>allez voter</strong>.
             </p>
-            <p>
-              > <em>"Elle pensent que le seum se transforme en révolution... C'est mignon. Mais la grille tarifaire ne négocie pas."</em> - Extrait de la note interne n°42.
-            </p>
+            <p class="note">> Toutes les données sont sourcées : voir SOURCES_FUITEES.txt en bas du terminal.</p>
           </div>
         </article>
 
-        <article class="fenetre">
-          <h2>INTERCEPTIONS_DE_DONNEES.txt</h2>
+        <article class="fenetre" id="d-contexte">
+          <h2>CONTEXTE_SITUATION.log</h2>
           <div class="corps">
-            <p>> Transcriptions des slogans interceptés & Analyse de menace :</p>
+            <p>> Analyse des causes de « l'insurrection » :</p>
             <ul>
-              <li><strong>"Siamo tutti antifascisti"</strong> -> Menace identifiée. Augmentation du budget Maintien de l'Ordre (+45%).</li>
-              <li><strong>"Grève, blocage, sauvage !"</strong> -> Risque majeur pour le CAC 40. Déploiement des unités mobiles d'évacuation.</li>
-              <li><strong>Revendications Pouvoir d'Achat</strong> -> Rejeté. Motif : Nécessité d'optimisation des dividendes de fin d'année.</li>
+              <li><strong>VIE_CHERE</strong> -> Choc pétrolier 2026 : énergie, carburant, loyers et alimentation en hausse. Salaires : gelés. Statut : <em>non prioritaire</em>.</li>
+              <li><strong>JEUNESSE</strong> -> Blocages de lycées dès début octobre, puis extension aux étudiant·es, salarié·es et fonctionnaires.</li>
+              <li><strong>RESEAUX_SOCIAUX</strong> -> Appel au 17/10 lancé sur TikTok en septembre. Environ 1 000 points de rassemblement. Algorithme de censure : trop lent.</li>
+              <li><strong>BUDGET_2027</strong> -> Programme d'austérité : services publics, école, hôpital. Classé « nécessaire ».</li>
+            </ul>
+            <p>> <strong>Enjeu identifié :</strong> la population exige que la crise soit payée par ceux qui en profitent. Revendications : hausse des salaires, blocage des prix, services publics, justice fiscale. Niveau de légitimité : <em>élevé</em>.</p>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-chrono">
+          <h2>CHRONOLOGIE_INCIDENTS.csv</h2>
+          <div class="corps">
+            <p>> date ; événement ; participants (Intérieur / organisateurs)</p>
+            <ul class="chrono">
+              <li><strong>01/10</strong> ; Argenteuil : lycéen de 16 ans blessé à l'œil par LBD.</li>
+              <li><strong>17/10</strong> ; Journée nationale vie chère ; <strong>550 000 / 800 000</strong> ; 2 397 interpellations (bilan consolidé).</li>
+              <li><strong>24/10</strong> ; Samedi de mobilisation ; <strong>410 000 / 800 000</strong> ; 1 435 interpellations.</li>
+              <li><strong>31/10</strong> ; Samedi de mobilisation ; <strong>320 000 / ~500 000</strong> ; 779 interpellations.</li>
+              <li><strong>05/11</strong> ; Grève interprofessionnelle ; <strong>575 000 / 1 600 000</strong> (CGT).</li>
+              <li><strong>07/11</strong> ; « Acte IV » de la colère sociale.</li>
+              <li><strong>09/11</strong> ; Conférence sociale à Matignon.</li>
+              <li><strong>28/11</strong> ; 44 500 selon l'Intérieur.</li>
+              <li><strong>01/12</strong> ; Grève de la fonction publique (8 syndicats).</li>
+              <li><strong>11/12</strong> ; Rassemblement devant Matignon ; premier 49.3 sur le budget.</li>
+              <li><strong>17-20/12</strong> ; Grève Aéroports de Paris (Roissy, Orly).</li>
+              <li><strong>19/12</strong> ; <strong>73 000 / 100 000</strong> ; 662 interpellations ; interdictions dans certaines villes.</li>
+              <li><strong>24-25/12</strong> ; Grèves des transports annoncées à Nice et Marseille.</li>
             </ul>
           </div>
         </article>
 
-        <article class="fenetre">
-          <h2>COMMUNIQUE_OFFICIEL_DES_DECIDEURS.exe</h2>
+        <article class="fenetre" id="d-victimes">
+          <h2>DOSSIER_VICTIMES [CLASSIFIÉ -> FUITÉ]</h2>
+          <div class="corps">
+            <p>> <strong>ENTRÉES DU REGISTRE :</strong></p>
+            <ul>
+              <li><strong>DÉCÈS #1</strong> -> Christophe, 59 ans, Ivry-sur-Seine, mort le 17/10 en marge de la manifestation à Paris. Version officielle : « probable malaise ». Information judiciaire ouverte. Plainte de la famille contre les forces de l'ordre pour violences ayant entraîné la mort. <em>Statut : enquête en cours, rien n'est établi.</em></li>
+              <li><strong>DÉCÈS #2</strong> -> Un homme mort dans la nuit du 18 au 19/10. Seconde enquête ouverte.</li>
+              <li><strong>MINEURS</strong> -> 16 ans, œil touché par LBD (Argenteuil, un policier mis en examen) ; 15 ans, main arrachée par une grenade (Lens) ; LBD dans les jambes (Sevran) ; 17 ans, coup de matraque à la tête (Marseille).</li>
+              <li><strong>ADULTES</strong> -> Rémi, 39 ans : dents cassées, nez fracturé lors d'une charge le 31/10. Un avocat défend 17 blessé·es graves, dont 8 mutilé·es.</li>
+              <li><strong>CONTRÔLE INTERNE</strong> -> 83 enquêtes IGPN / IGGN au 30/10.</li>
+            </ul>
+            <p>> <em>Note interne : « Les blessés côté forces de l'ordre seront mis en avant dans la communication. Les mineurs mutilés, beaucoup moins. »</em> — Fiction. Malheureusement crédible.</p>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-ecoute">
+          <h2>REQUETES_CITOYENNES.queue</h2>
+          <div class="corps">
+            <p>> Traitement de la file d'attente des revendications…</p>
+            <ul>
+              <li><strong>HAUSSE_DES_SALAIRES</strong> -> Réponse : Smic +0,6 % au 1er décembre. La CFDT juge que les propositions « ne constituent pas de véritables avancées ». Statut : <em>IGNORÉ</em>.</li>
+              <li><strong>DIALOGUE_SOCIAL</strong> -> Conférence sociale le 9/11 avec syndicats et patronat. Fonctionnaires et jeunes : aucun rendez-vous. Statut : <em>PARTIEL</em>.</li>
+              <li><strong>VOTE_DU_BUDGET</strong> -> Contourné par 49.3. Statut : <em>REQUÊTE REJETÉE</em>.</li>
+            </ul>
+            <p>> Conclusion du système : <strong>NON, VOUS N'ÊTES PAS ÉCOUTÉ·ES.</strong> Solution détectée : changer le rapport de force, dans la rue ET dans les urnes.</p>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-lois">
+          <h2>LOIS_ADOPTEES_SANS_VOTE.exe</h2>
+          <div class="corps">
+            <ul>
+              <li><strong>BUDGET_ETAT_2027 + BUDGET_SECU_2027</strong> -> Adoptés définitivement le 18/12/2026. 49.3 activé les 11, 14 et 16/12 sur le budget de l'État. Motions de censure : rejetées. Cible de déficit : 5,0 % du PIB. En attente : Conseil constitutionnel.</li>
+              <li><strong>ARTICLE_49.3</strong> -> Permet au gouvernement d'adopter un texte sans vote des député·es, sauf motion de censure. Utilisé sept fois en deux semaines selon un décompte.</li>
+              <li><strong>SMIC</strong> -> +0,6 % au 1er décembre au lieu du 1er janvier.</li>
+              <li><strong>ARCHIVE_JUILLET_2026</strong> -> Projet de loi sur les « réponses immédiates aux phénomènes troublant l'ordre public » adopté par le Parlement. Outils répressifs : mis à jour.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-etat">
+          <h2>PROTOCOLE_ETAT.sys</h2>
+          <div class="corps">
+            <p>> Procédure appliquée face au mouvement :</p>
+            <ul>
+              <li><strong>ÉTAPE 1</strong> -> Déployer 70 000 policiers et gendarmes. Ministre de l'Intérieur Laurent Nuñez : réponse « d'une extrême fermeté ».</li>
+              <li><strong>ÉTAPE 2</strong> -> Interpeller : plus de 5 000 interpellations sur les seules journées des 17, 24, 31 octobre et du 19 décembre.</li>
+              <li><strong>ÉTAPE 3</strong> -> Interdire des manifestations dans certaines villes (19/12).</li>
+              <li><strong>ÉTAPE 4</strong> -> Organiser une conférence sociale. Concéder +0,6 % sur le Smic.</li>
+              <li><strong>ÉTAPE 5</strong> -> Faire passer le budget par 49.3. Déclarer : « Tout est sous contrôle ».</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-vote">
+          <h2>MENACE_MAXIMALE : VOTE.exe</h2>
+          <div class="corps">
+            <div class="encadre">
+              <p>> <strong>[!] ALERTE SYSTÈME :</strong> présidentielle 2027. 1er tour le <strong>18/04/2027</strong>, 2nd tour le <strong>02/05/2027</strong> (à confirmer par décret).</p>
+              <p>> <strong>DATE LIMITE D'INSCRIPTION SUR LES LISTES : 12/03/2027.</strong></p>
+            </div>
+            <p>> Procédure d'inscription (ne surtout pas diffuser) :</p>
+            <ul>
+              <li><strong>EN_LIGNE</strong> -> service-public.fr avec FranceConnect. Durée : 5 minutes. Coût : 0 €.</li>
+              <li><strong>MAIRIE</strong> -> Formulaire Cerfa n° 12669, sur place ou par courrier.</li>
+              <li><strong>PIÈCES</strong> -> Pièce d'identité valide + justificatif de domicile de moins de 3 mois.</li>
+              <li><strong>18_ANS</strong> -> Inscription automatique si recensement fait à 16 ans. À VÉRIFIER quand même.</li>
+              <li><strong>ÉTUDIANT·E / DÉMÉNAGEMENT</strong> -> Inscription possible là où tu vis ; avant 26 ans, possible aussi chez tes parents.</li>
+              <li><strong>ABSENT·E LE JOUR J</strong> -> Procuration sur maprocuration.gouv.fr.</li>
+            </ul>
+            <p>
+              <a class="bouton-lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" target="_blank" rel="noopener">&gt; VERIFIER_INSCRIPTION</a>
+              <a class="bouton-lien" href="https://www.maprocuration.gouv.fr/" target="_blank" rel="noopener">&gt; PROCURATION</a>
+            </p>
+            <p>> <em>« Un citoyen qui manifeste, on le gère. Un citoyen qui manifeste ET qui vote, c'est une menace pour le système. »</em></p>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-droits">
+          <h2>KIT_SURVIE_MANIF.txt</h2>
+          <div class="corps">
+            <ul>
+              <li><strong>FILMER</strong> -> Filmer les forces de l'ordre est légal, tant qu'on ne gêne pas leur intervention.</li>
+              <li><strong>GARDE_A_VUE</strong> -> Droit de se taire, à un·e avocat·e, à un·e médecin, à faire prévenir un proche.</li>
+              <li><strong>PRÉPARATION</strong> -> Jamais seul·e. Numéro d'avocat·e ou de legal team écrit sur le bras. Sérum physiologique.</li>
+              <li><strong>BLESSURE</strong> -> Certificat médical immédiat, conserver les preuves, saisir le Défenseur des droits ou porter plainte.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-chiffres">
+          <h2>ERREUR_DE_COMPTAGE.log</h2>
           <div class="corps">
             <p>
-              > Tout va très bien. L'austérité est une bénédiction. Travailler plus pour enrichir le sommet de la pyramide est un privilège que vous devriez célébrer.
+              > 05/11 : Intérieur = 575 000 ; CGT = 1 600 000. Écart expliqué : <strong>méthodes différentes</strong>. La police compte à un point fixe, les syndicats estiment toutes les personnes passées dans la journée. Procédure recommandée : toujours citer les deux chiffres avec leur source.
             </p>
-            <p>
-              > Fermez vos blogs. Retournez consommer.
-            </p>
+          </div>
+        </article>
+
+        <article class="fenetre" id="d-sources">
+          <h2>SOURCES_FUITEES.txt</h2>
+          <div class="corps sources">
+            <ul>
+              <li><a href="https://www.ouest-france.fr/societe/manifestation/direct-manifestations-du-17-octobre-des-violences-a-paris-la-mairie-de-limoges-en-proie-aux-flammes-731bacb4-0b8e-4f3e-8689-991dabf2a5dc" target="_blank" rel="noopener">ouest-france.fr :: 17_octobre</a></li>
+              <li><a href="https://www.politiquematin.fr/manifestations-31-octobre-2026-320000-participants-511-interpellations-5-novembre" target="_blank" rel="noopener">politiquematin.fr :: 31_octobre</a></li>
+              <li><a href="https://www.lejdd.fr/Societe/manifestations-du-31-octobre-policiers-et-gendarmes-blesses-violence-inouie-des-casseurs-le-bilan-des-autorites-187512" target="_blank" rel="noopener">lejdd.fr :: bilan_31_octobre</a></li>
+              <li><a href="https://acteurspublics.fr/articles/pres-de-10-de-grevistes-dans-la-fonction-publique-detat/" target="_blank" rel="noopener">acteurspublics.fr :: greve_5_novembre</a></li>
+              <li><a href="https://www.thelocal.fr/20261105/france-workers-strike-and-march-for-dignified-wage" target="_blank" rel="noopener">thelocal.fr :: greve_5_novembre</a></li>
+              <li><a href="https://www.france24.com/fr/france/20261105-apr%C3%A8s-une-journ%C3%A9e-de-forte-mobilisation-en-france-lecornu-convoque-les-syndicats-et-le-patronat" target="_blank" rel="noopener">france24.com :: conference_sociale</a></li>
+              <li><a href="https://www.franceinfo.fr/replay-radio/le-decryptage-eco/lutte-contre-la-vie-chere-et-hausse-des-salaires-le-gouvernement-rassure-quant-a-ses-promesses_8263364.html" target="_blank" rel="noopener">franceinfo.fr :: vie_chere_salaires</a></li>
+              <li><a href="https://www.actu-alt-plus.com/idees-solutions/prochaine-manifestation-nationale-date-28-novembre-1er-decembre-2026/43836/" target="_blank" rel="noopener">actu-alt-plus.com :: decembre</a></li>
+              <li><a href="https://www.parismatch.be/actualites/monde/2026/12/19/mobilisation-en-france-un-nombre-de-manifestants-en-baisse-par-rapport-aux-rendez-vous-precedents-YMDNOS3SHNFFJGPPFAU6ZSMQTI/" target="_blank" rel="noopener">parismatch.be :: 19_decembre</a></li>
+              <li><a href="https://france3-regions.franceinfo.fr/economie/social/manifestation" target="_blank" rel="noopener">france3-regions :: manifs_regions</a></li>
+              <li><a href="https://www.ouest-france.fr/societe/manifestation/violences-du-17-octobre-a-paris-une-enquete-ouverte-pour-expliquer-la-mort-dun-manifestants-samedi-68b919e2-cc72-11f1-bb5f-3dc5c0feacca" target="_blank" rel="noopener">ouest-france.fr :: deces_manifestant</a></li>
+              <li><a href="https://www.ici.fr/infos/faits-divers-justice/blocage-des-lycees-36-enquetes-ont-ete-confiees-a-l-igpn-depuis-le-debut-du-mouvement-2568189" target="_blank" rel="noopener">ici.fr :: enquetes_igpn</a></li>
+              <li><a href="https://www.sudradio.fr/societe/comment-on-se-reconstruit-dans-les-plaies-des-manifestants-gravement-blesses" target="_blank" rel="noopener">sudradio.fr :: blesses_graves</a></li>
+              <li><a href="https://www.ici.fr/infos/politique/les-budgets-de-la-secu-et-de-l-etat-pour-2027-definitivement-adopte-apres-le-rejet-des-motions-de-censure-par-les-deputes-9675460" target="_blank" rel="noopener">ici.fr :: budget_2027_49.3</a></li>
+              <li><a href="https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53980" target="_blank" rel="noopener">assemblee-nationale.fr :: loi_ordre_public</a></li>
+              <li><a href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr :: presidentielle_2027</a></li>
+            </ul>
+            <p class="note">> Dernière synchronisation : 23/12/2026. Bilans susceptibles d'évoluer.</p>
           </div>
         </article>
       </main>
 
       <aside>
+        <section class="fenetre sommaire">
+          <h2>INDEX_FICHIERS</h2>
+          <div class="corps">
+            <ul>
+              <li><a href="#d-contexte">CONTEXTE.log</a></li>
+              <li><a href="#d-chrono">CHRONOLOGIE.csv</a></li>
+              <li><a href="#d-victimes">DOSSIER_VICTIMES</a></li>
+              <li><a href="#d-ecoute">REQUETES.queue</a></li>
+              <li><a href="#d-lois">LOIS.exe</a></li>
+              <li><a href="#d-etat">PROTOCOLE_ETAT.sys</a></li>
+              <li><a href="#d-vote">VOTE.exe</a></li>
+              <li><a href="#d-droits">KIT_SURVIE.txt</a></li>
+              <li><a href="#d-sources">SOURCES.txt</a></li>
+            </ul>
+          </div>
+        </section>
+
         <section class="fenetre stats">
-          <h2>METRIQUES_DU_CAPITAL</h2>
+          <h2>METRIQUES_DU_POUVOIR</h2>
           <div class="corps">
             <p>
-              <strong>+14.8%</strong>
-              Rendement des actionnaires ce trimestre.
+              <strong>70 000</strong>
+              Policiers et gendarmes mobilisés lors des grandes journées.
             </p>
-            <p style="margin-top: 0.8rem;">
-              <strong>0€</strong>
-              Budget accordé aux hôpitaux publics.
+            <p>
+              <strong>5 000+</strong>
+              Interpellations (17, 24, 31 oct. et 19 déc.).
+            </p>
+            <p>
+              <strong>49.3</strong>
+              Budget 2027 adopté sans vote de l'Assemblée.
+            </p>
+            <p>
+              <strong>+0,6 %</strong>
+              Concession accordée sur le Smic.
             </p>
           </div>
         </section>
@@ -213,29 +565,35 @@
           <h2>STATUT_MATRICE</h2>
           <div class="corps">
             <div class="horloge">
-              <h3>MENACE REBELLE</h3>
-              <div class="heure">ELEVEE</div>
-              <div class="date">Alerte Rouge</div>
+              <h3>FIN INSCRIPTIONS</h3>
+              <div class="heure compte-rebours" data-cible="2027-03-12">12/03</div>
+              <div class="date">12 mars 2027</div>
             </div>
             <div class="horloge">
-              <h3>RÉPRESSION</h3>
-              <div class="heure">100%</div>
-              <div class="date">Mode Maximum</div>
+              <h3>PRÉSIDENTIELLE</h3>
+              <div class="heure compte-rebours" data-cible="2027-04-18">18/04</div>
+              <div class="date">1er tour</div>
+            </div>
+            <div class="horloge">
+              <h3>MENACE CITOYENNE</h3>
+              <div class="heure">ELEVEE</div>
+              <div class="date">Alerte Rouge</div>
             </div>
           </div>
         </section>
       </aside>
     </div>
-<!-- ========================================== -->
-  <!-- Signature admin fictive
-  <!-- ========================================== -->
+    <!-- ========================================== -->
+    <!-- Signature admin fictive -->
+    <!-- ========================================== -->
     <footer class="pied">
-      <p>[ SYS_ADMIN ] © 2026 - OBLIGE, CONSOMME, TAISEZ-VOUS. TOUT EST SOUS CONTRÔLE. [ SYS_ADMIN ]</p>
+      <p>[ SYS_ADMIN ] © 2026 - ERREUR : LE PEUPLE A LU CES FICHIERS. INSCRIPTION SUR LES LISTES DÉTECTÉE. CONTRÔLE PERDU. [ SYS_ADMIN ]</p>
     </footer>
   </div>
 
-  <!-- SCRIPT JAVASCRIPT DE BASCULEMENT -->
+  <!-- SCRIPT JAVASCRIPT -->
   <script>
+    /* Basculement entre le mode Girly et le mode Dark Web */
     function basculerMode() {
       const body = document.body;
       if (body.classList.contains('mode-girly')) {
@@ -245,7 +603,26 @@
         body.classList.remove('mode-dark');
         body.classList.add('mode-girly');
       }
+      window.scrollTo(0, 0);
     }
+
+    /* Comptes à rebours : calcule le nombre de jours restants avant chaque date (attribut data-cible) et affiche "J-xx" */
+    function majComptesARebours() {
+      const aujourdhui = new Date();
+      aujourdhui.setHours(0, 0, 0, 0);
+      document.querySelectorAll('.compte-rebours').forEach(function (el) {
+        const cible = new Date(el.dataset.cible + 'T00:00:00');
+        const jours = Math.round((cible - aujourdhui) / 86400000);
+        if (jours > 0) {
+          el.textContent = 'J-' + jours;
+        } else if (jours === 0) {
+          el.textContent = "AUJOURD'HUI";
+        } else {
+          el.textContent = 'Passé';
+        }
+      });
+    }
+    majComptesARebours();
   </script>
 </body>
 </html>
