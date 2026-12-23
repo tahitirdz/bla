@@ -1,8 +1,6 @@
-/* ========================================== */
-/* VARIABLES & THÈMES                         */
-/* ========================================== */
+/* variables & thèmes */
 
-/* Mode Girly : Variables de couleurs, combine une base rose bonbon avec un radial-gradient qui crée un motif à pois blancs espacés. Polices : Fredoka pour le corps de texte, Pacifico pour les titres */
+/* mode girly : fond rose + radial-gradient pour faire des pois blancs. fredoka pour le texte, pacifico pour les titres */
 body.mode-girly {
   --rose: #ff4fa3;
   --bonbon: #ffc2e2;
@@ -16,32 +14,28 @@ body.mode-girly {
   --font-titre: "Pacifico", "Brush Script MT", cursive;
 }
 
-/* Mode Dark Web avec les mêmes noms de variables mais des valeurs inversées. Polices : Fira Code et VT323 pour l'ambiance terminal/hacker. */
+/* mode dark : mêmes variables, autres valeurs. fira code + vt323 pour le côté terminal */
 body.mode-dark {
-  --rose: #ff0055;         /* Rouge Glitch / Alerte */
-  --bonbon: #0d0208;       /* Fond Sombre Matrix */
-  --pale: #1a0915;         /* Zone de texte sombre */
-  --violet: #00ff66;       /* Vert Néon Hack */
+  --rose: #ff0055;         /* rouge glitch */
+  --bonbon: #0d0208;       /* fond noir matrix */
+  --pale: #1a0915;         /* zone de texte sombre */
+  --violet: #00ff66;       /* vert néon */
   --ciel: #00f0ff;
-  --texte: #00ff66;        /* Texte vert matrice */
-  --blanc: #000000;        /* Fond de boîte noir */
+  --texte: #00ff66;        /* texte vert */
+  --blanc: #000000;        /* fond des boîtes noir */
   --fond-body: #05020a linear-gradient(0deg, rgba(0, 0, 0, 0.8) 50%, rgba(0, 255, 102, 0.05) 50%) 0 0 / 100% 4px;
   --font-principal: "Fira Code", monospace, sans-serif;
   --font-titre: "VT323", monospace, sans-serif;
 }
 
-/* ========================================== */
-/* STYLES GENERAUX : il supprime les marges et espacements par défaut imposés par les navigateurs, et box-sizing: border-box fait en sorte que les bordures et les paddings soient inclus dans la largeur totale d'un élément  */
-/* ========================================== */
+/* reset des marges du navigateur + box-sizing: border-box (padding et bordure comptés dans la largeur) */
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-/* ========================================== */
-/* C'est ici que tes variables CSS sont branchées. Dès que le JS change la classe du body, ces 3 propriétés s'adaptent automatiquement. Aère l'espace entre les lignes pour que le texte soit agréable à lire. Crée un léger fondu de 0,3 seconde lors du changement de mode   */
-/* ========================================== */
+/* les variables sont branchées ici, quand le js change la classe du body tout suit. interligne plus large pour lire mieux + fondu de 0.3s au changement de mode */
 body {
   font-family: var(--font-principal);
   line-height: 1.6;
@@ -49,19 +43,17 @@ body {
   background: var(--fond-body);
   transition: all 0.3s ease;
 }
-/* ========================================== */
-/* Colore tous les liens <a> avec la variable --violet (pastel en mode Girly, vert néon en mode Dark) et met leur texte en demi-gras  */
-/* ========================================== */
+/* liens en --violet (pastel en girly, vert en dark) et en demi-gras */
 a { 
   color: var(--violet); 
   font-weight: 500; 
 }
 
-/* GESTION D'AFFICHAGE DES VUES */
+/* affichage des vues */
 body.mode-girly #vue-dark { display: none; }
 body.mode-dark #vue-girly { display: none; }
 
-/* Effet Scanline CRT pour le Dark Web : n'applique ce calque que lorsque le mode sombre est actif, verrouille le calque sur toute la fenêtre visible, même quand tu fais défiler le blog. alterne des bandes transparentes et des bandes légèrement assombries.  */
+/* effet scanlines crt en dark : calque fixe sur tout l'écran (même quand on scrolle), bandes transparentes / un peu sombres */
 body.mode-dark .crt-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
@@ -71,16 +63,12 @@ body.mode-dark .crt-overlay {
   pointer-events: none;
 }
 
-/* ========================================== */
-/* BOUTON DE BASCULEMENT DE MODE : Décolle le bloc du bouton vers le bas */
-/* ========================================== */
+/* bouton pour changer de mode, un peu décollé vers le bas */
 
 .portail-container {
   margin-top: 1.5rem;
 }
-/* ========================================== */
-/* Couleurs et typographie, police en gras. Interaction et relief : affiche la main au survol ; ajoute une ombre douce et anime le zoom et les changements de couleur. */
-/* ========================================== */
+/* couleurs, police en gras, main au survol, ombre douce + transition zoom/couleurs */
 .bouton-switch {
   background: var(--violet);
   color: #000;
@@ -94,15 +82,11 @@ body.mode-dark .crt-overlay {
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   transition: transform 0.2s, background-color 0.3s;
 }
-/* ========================================== */
-/* Agrandit légèrement le bouton au survol de la souris */
-/* ========================================== */
+/* petit zoom au survol */
 .bouton-switch:hover {
   transform: scale(1.05);
 }
-/* ========================================== */
-/* Inversion des rôles : le fond passe à rouge glitch/alerte, le texte devient blanc, et la bordure vert néon. */
-/* ========================================== */
+/* en dark on inverse : fond rouge, texte blanc, bordure verte */
 body.mode-dark .bouton-switch {
   background: var(--rose);
   color: #fff;
@@ -112,17 +96,13 @@ body.mode-dark .bouton-switch {
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* ========================================== */
-/* EN-TÊTE : Centre le contenu et arrange l'espace interne */
-/* ========================================== */
+/* en-tête centré avec un peu d'espace */
 
 .haut {
   text-align: center;
   padding: 2.5rem 1rem 1.5rem;
 }
-/* ========================================== */
-/* Cible la ligne décorative au-dessus du titre, espace les caractères, les met en valeur, et ajoute une légère lueur */
-/* ========================================== */
+/* ligne déco au-dessus du titre : lettres espacées + petite lueur */
 .etoiles {
   color: var(--violet);
   letter-spacing: 0.5rem;
@@ -138,16 +118,12 @@ h1 {
   color: var(--rose);
   text-shadow: 3px 3px 0 var(--violet);
 }
-/* ========================================== */
-/* Surcharge le titre en blanc avec une double ombre décalée pour un rendu pop/2000s  */
-/* ========================================== */
+/* titre blanc avec double ombre décalée, style pop années 2000 */
 body.mode-girly h1 {
   color: #ffffff;
   text-shadow: 3px 3px 0 var(--rose), 6px 6px 0 var(--violet);
 }
-/* ========================================== */
-/* Transforme le bloc en pastille qui comprend la largeur du texte, lui donnent l'aspect d'un badge en pointillés en mode Girly. Pour le Mode Dark cela coupent les angles pour un cadre plus strict  */
-/* ========================================== */
+/* sous-titre en badge pointillé en girly, en dark coins coupés pour faire plus strict */
 .sous-titre {
   display: inline-block;
   margin-top: 1.2rem;
@@ -163,9 +139,7 @@ body.mode-dark .sous-titre {
   border-style: solid;
 }
 
-/* ========================================== */
-/* BANDEAU DÉFILANT : Cache tout ce qui dépasse horizontalement du cadre, force le texte à rester sur une seule ligne sans retour à la ligne, donne la couleur de fond (rose vif en Girly, rouge glitch/alerte en Dark) et un texte blanc contrasté, ajoute une bordure en haut et en bas, aère verticalement le bandeau et renforce le texte. */
-/* ========================================== */
+/* bandeau qui défile : rien ne dépasse, texte sur une seule ligne, fond rose (rouge en dark), texte blanc, bordures haut/bas */
 
 .ticker {
   overflow: hidden;
@@ -176,24 +150,18 @@ body.mode-dark .sous-titre {
   padding: 0.4rem 0;
   font-weight: bold;
 }
-/* ========================================== */
-/* Permet d'appliquer des transformations CSS, pousse le texte tout à droite, hors de l'écran, au démarrage, lance l'animation defile, à vitesse constante, en boucle infinie */
-/* ========================================== */
+/* le texte part de la droite hors écran et défile en boucle à vitesse constante */
 .ticker span {
   display: inline-block;
   padding-left: 100%;
   animation: defile 40s linear infinite;
 }
-/* ========================================== */
-/* Fait glisser le <span> de sa position initiale jusqu'à sa propre largeur vers la gauche, créant l'effet de défilement continu. */
-/* ========================================== */
+/* animation : le span glisse vers la gauche de toute sa largeur */
 @keyframes defile {
   to { transform: translateX(-100%); }
 }
 
-/* ========================================== */
-/* MISE EN PAGE & FENÊTRES : centre le contenu et limite sa largeur, organise la page en 2 colonnes, espace les colonnes et empêche les cartes de s'étirer verticalement pour égaliser leur hauteur.                    */
-/* ========================================== */
+/* mise en page : contenu centré, largeur max, 2 colonnes, les cartes ne s'étirent pas en hauteur */
 
 .page {
   max-width: 68rem;
@@ -209,9 +177,7 @@ main, aside {
   display: grid; 
   gap: 1.5rem; 
 }
-/* ========================================== */
-/* Coins arrondis, ombre décalée sèche et rogne le dégradé du titre et les coins. Supprime les arrondis et passe l'ombre en rouge/alerte                */
-/* ========================================== */
+/* fenêtres : coins arrondis + ombre décalée. en dark plus d'arrondi et ombre rouge */
 .fenetre {
   background: var(--blanc);
   border: 3px solid var(--rose);
@@ -224,9 +190,7 @@ body.mode-dark .fenetre {
   border-radius: 0px;
   box-shadow: 4px 4px 0 var(--rose);
 }
-/* ========================================== */
-/* Place le titre à gauche et les faux boutons de fenêtre à droite, crée le bandeau dégradé typique d'une fenêtre système. Passe le texte en noir, ajoute automatiquement – □ × à la fin de chaque titre de fenêtre                */
-/* ========================================== */
+/* barre de titre façon fenêtre système : titre à gauche, faux boutons – ▢ × ajoutés à droite, dégradé, texte noir */
 .fenetre h2 {
   display: flex;
   justify-content: space-between;
@@ -249,9 +213,7 @@ body.mode-dark .fenetre h2 {
   letter-spacing: 0.3rem;
   font-size: 0.9rem;
 }
-/* ========================================== */
-/* Ajoute des marges intérieures et sélecteur qui n'ajoute de marge supérieure qu'aux listes qui suivent un paragraphe                   */
-/* ========================================== */
+/* marges intérieures, et marge en haut seulement pour les listes qui suivent un paragraphe */
 .corps { 
   padding: 1.2rem 1.4rem; 
 }
@@ -282,9 +244,7 @@ body.mode-dark .corps li::before {
   color: var(--violet);
 }
 
-/* ========================================== */
-/* CHIFFRES CLÉS & HORLOGE : transforme chaque statistique et chaque bloc horloge en petite boîte centrée et supprime l'arrondi pour coller à l'esthétique terminal/système du mode sombre.                   */
-/* ========================================== */
+/* chiffres clés & horloge : petites boîtes centrées, sans arrondi en dark (look terminal) */
 
 .stats p, .horloge {
   background: var(--pale);
@@ -297,9 +257,7 @@ body.mode-dark .corps li::before {
 body.mode-dark .stats p, body.mode-dark .horloge {
   border-radius: 0px;
 }
-/* ========================================== */
-/* Force le chiffre à occuper sa propre ligne au-dessus du texte explicatif. met le chiffre en valeur avec la police d'affichage et la couleur est accentuée.                   */
-/* ========================================== */
+/* le chiffre sur sa propre ligne, au-dessus du texte, avec la police d'affichage et la couleur accent */
 .stats strong {
   display: block;
   font-family: var(--font-titre);
@@ -308,9 +266,7 @@ body.mode-dark .stats p, body.mode-dark .horloge {
   line-height: 1.2;
   color: var(--rose);
 }
-/* ========================================== */
-/* Ajoute un espace uniquement entre deux blocs, colore l'intitulé et capitalise la première lettre de chaque mots */
-/* ========================================== */
+/* espace entre deux blocs, intitulé en couleur, majuscule à chaque mot */
 .horloge + .horloge { 
   margin-top: 0.8rem; 
 }
@@ -329,9 +285,7 @@ body.mode-dark .stats p, body.mode-dark .horloge {
   text-transform: capitalize; 
 }
 
-/* ========================================== */
-/* PIED DE PAGE & RESPONSIVE : centre le texte, applique un fond rose avec texte blanc, ajoute une bordure supérieure. Passe le texte en noir et en gras pour garder un contraste.  */
-/* ========================================== */
+/* pied de page & responsive : texte centré, fond rose, texte blanc, bordure en haut. en dark texte noir en gras pour le contraste */
 
 .pied {
   text-align: center;
@@ -346,22 +300,16 @@ body.mode-dark .pied {
   color: #000;
   font-weight: bold;
 }
-/* ========================================== */
-/* Affiche un contour épais et légèrement décalé autour des liens uniquement lors d'une navigation clavier                 */
-/* ========================================== */
+/* contour épais autour des liens seulement quand on navigue au clavier */
 a:focus-visible { 
   outline: 3px solid var(--violet); 
   outline-offset: 3px; 
 }
-/* ========================================== */
-/* La grille passe de 2 colonnes à 1 seule colonne. La colonne latérale vient sous les articles                  */
-/* ========================================== */
+/* sur petit écran : 1 seule colonne, la colonne de droite passe sous les articles */
 @media (max-width: 800px) {
   .page { grid-template-columns: 1fr; }
 }
-/* ========================================== */
-/* Si l'utilisateur a activé la réduction d'animations dans son système cela coupe l'animation et annule le décalage initial. Remplace le masquage strict par un défilement horizontal manuel                  */
-/* ========================================== */
+/* prefers-reduced-motion : on coupe l'animation du bandeau et on le rend scrollable à la main */
 @media (prefers-reduced-motion: reduce) {
   .ticker span { animation: none; padding-left: 0; }
   .ticker { overflow-x: auto; }
