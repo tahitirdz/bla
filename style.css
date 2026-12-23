@@ -367,18 +367,16 @@ a:focus-visible {
   .ticker { overflow-x: auto; }
 }
 
-/* ========================================== */
-/* AJOUTS POUR LE DOSSIER "AUTOMNE 2026" : mêmes variables que le reste, donc chaque élément change tout seul de style entre Girly et Dark */
-/* ========================================== */
+/* ajouts pour le dossier automne 2026 (mêmes variables qu'au-dessus donc ça s'adapte tout seul girly/dark) */
 
-/* Petite note en italique, un peu plus discrète (précisions, mises en garde sur les chiffres) */
+/* petites notes en italique (précisions sur les chiffres etc) */
 .note {
   font-size: 0.9rem;
   font-style: italic;
   opacity: 0.85;
 }
 
-/* Encadré d'alerte (dates du vote) : fond pâle, bordure en pointillés comme le sous-titre */
+/* encadré des dates du vote, pointillés comme le sous-titre */
 .encadre {
   background: var(--pale);
   border: 2px dashed var(--rose);
@@ -393,7 +391,7 @@ body.mode-dark .encadre {
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* Liens en forme de bouton : reprend le look du bouton de bascule (pilule en Girly, rectangle néon en Dark) */
+/* liens bouton, même look que le bouton switch */
 .bouton-lien {
   display: inline-block;
   margin: 0.3rem 0.4rem 0.3rem 0;
@@ -419,18 +417,18 @@ body.mode-dark .bouton-lien {
   box-shadow: 0 0 10px var(--rose);
 }
 
-/* Chronologie : les dates en couleur pour qu'on les repère d'un coup d'œil */
+/* chrono : dates en couleur pour les voir direct */
 .chrono li strong:first-child {
   color: var(--rose);
 }
 
-/* Liste des sources : texte plus petit, les longs liens peuvent passer à la ligne */
+/* sources en plus petit + les liens trop longs passent à la ligne */
 .sources {
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
 
-/* Sommaire : liens sans soulignement, soulignés seulement au survol */
+/* sommaire : souligné seulement au survol */
 .sommaire a {
   text-decoration: none;
 }
@@ -439,7 +437,7 @@ body.mode-dark .bouton-lien {
   text-decoration: underline;
 }
 
-/* Défilement doux quand on clique sur un lien du sommaire, et espace pour ne pas coller le titre au bord */
+/* scroll doux + un peu d'espace pour pas coller le titre en haut */
 html {
   scroll-behavior: smooth;
 }
@@ -448,7 +446,7 @@ html {
   scroll-margin-top: 1rem;
 }
 
-/* Lisibilité : un texte vert néon très long fatigue les yeux, on l'éclaircit très légèrement dans les paragraphes */
+/* le vert néon sur des gros paragraphes ça pique les yeux, j'éclaircis un peu */
 body.mode-dark .corps p,
 body.mode-dark .corps li {
   color: #b9ffd2;
@@ -462,12 +460,12 @@ body.mode-dark .corps strong {
   html { scroll-behavior: auto; }
 }
 
-/* Espace entre une liste et le paragraphe qui la suit */
+/* espace après les listes */
 .corps ul + p {
   margin-top: 0.8rem;
 }
 
-/* Les gros chiffres de la colonne de droite gardent leur couleur rouge alerte en mode Dark */
+/* les gros chiffres restent rouges en dark */
 body.mode-dark .stats strong {
   color: var(--rose);
 }
